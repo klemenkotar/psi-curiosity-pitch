@@ -1,0 +1,6 @@
+# PSI Curiosity
+
+> An editable, eleven-slide draft company pitch on world models and curiosity. The charts are illustrative.
+
+- [Complete slide text](https://klemenkotar.github.io/psi-curiosity-pitch/PSI-Curiosity.txt)
+- [Web presentation](https://klemenkotar.github.io/psi-curiosity-pitch/)

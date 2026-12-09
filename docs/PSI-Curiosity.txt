@@ -1,0 +1,149 @@
+PSI CURIOSITY — DRAFT COMPANY PITCH
+
+Working order: thesis first. The performance figures are mockups awaiting measured data.
+
+01. Learning what to try next.
+
+We’re building PSI to learn from what it sees, choose an experiment, and use the outcome
+to decide what to do next.
+
+02. Who supplies the next lesson?
+
+Some tasks have abundant examples. Others have a reliable score. In a new workcell, both
+can be scarce. The robot can still act and observe the consequences.
+
+Imitate an expert — When examples are abundant, predict the next word or copy the next
+action with cross-entropy training. Watch a person open a drawer.
+
+Optimize a reward — When success can be checked automatically, use reinforcement
+learning to find actions that score well. A simulator scores a completed grasp.
+
+Run an experiment — Learn a world model from observations. Use its predictions to plan,
+then explore where those predictions are uncertain. Try the handle and watch what moves.
+
+03. One vocabulary for a physical scene.
+
+PSI encodes each supported modality as discrete tokens. A prompt specifies which tokens
+are given, which to predict, and where in the scene they belong.
+
+Modalities: image, optical flow, depth, segment, action.
+
+Predict the future: Frame + pull action → future frame
+Infer an action: Frame + desired future → action
+
+A single motion patch over the knob can condition a prediction while the model fills in
+the rest of the frame.
+
+04. From internet video to self-play.
+
+The LLM recipe starts by predicting observed tokens, then improves behavior with
+reinforcement learning. PSI applies that sequence to perception and action.
+
+Pretraining · cross-entropy — Learn what usually happens. Predict missing or future
+tokens across large-scale internet observations. When demonstrations include actions,
+train on those actions by behavior cloning.
+
+Proposed next stage · RL — Generate the next challenge. In self-play, one prompt
+proposes a reachable goal and another tries to reach it. Compare the observed outcome
+with the goal and reinforce successful behavior.
+
+05. One drawer, three prompts.
+
+Keep the checkpoint and scene fixed. Changing the conditioning and requested output
+turns prediction into action selection or progress tracking.
+
+World model — “What if I pull?” Give the current frame and a pull action. Request future
+frames showing how the drawer might move.
+
+Policy — “How do I open it?” Give the current frame and an image of the open drawer.
+Request the next gripper action.
+
+Progress — “How close am I?” Give the recent frames and the same goal. Request the
+estimated time remaining to reach it.
+
+06. What makes a concept useful?
+
+A useful concept gives us control over a prediction. Keep the scene fixed, edit a small
+part of the prompt, and see whether the predicted change follows the edit.
+
+A motion patch — Put an outward flow vector on the knob. Lengthen it to ask for a future
+in which the drawer travels farther.
+
+An object mask — Apply the same motion cue to the drawer front or to the housing. The
+mask selects which part should move.
+
+A depth patch — Set the target depth of the drawer face closer to the camera. Ask PSI to
+complete a frame consistent with that geometry.
+
+07. Can PSI discover the next control?
+
+Prompt PSI to extract motion and masks from noisy clips. Use them to separate object
+motion from camera shake, then look for a short program that controls a recurring
+change.
+
+Candidate concept — Slide along a rail. slide(part, axis, distance)
+
+1. Track the face relative to the housing across clips.
+2. Fit one axis and a variable travel distance.
+3. On another drawer, edit the distance. Keep the concept if the drawer travels as
+requested and the housing stays still.
+
+08. When prediction loss falls, what improves?
+
+Place the same checkpoints on four plots, using RGB next-token cross-entropy (CE) on a
+fixed set of clips as the shared horizontal axis.
+
+Horizontal axis: higher CE to lower CE.
+
+IntPhys2 — plausibility pair accuracy (higher is better).
+Flow extraction — endpoint error (lower is better).
+Depth prediction — absolute relative error (lower is better).
+Segmentation — mean intersection over union (higher is better).
+
+These trends are hypotheses. Measured checkpoint values will replace the mockups.
+
+09. Which action would teach us the most?
+
+Sample plausible actions from the policy. For each one, predict a distribution of
+futures. High outcome entropy can flag a question worth testing.
+
+Hold the drawer → stays open.
+Release briefly → stays open or springs back.
+
+Release distinguishes two mechanisms. Both a plain rail and a spring return can look
+stable while held. A brief release reveals which mechanism fits this drawer.
+
+Prioritize uncertainty an observation can resolve. Random flicker can also have high
+entropy.
+
+10. The drawer springs back. Now what?
+
+A robot expecting a plain rail lets go. The drawer starts to close. That single
+observation changes the plan for the very next action.
+
+Before the probe — Two futures fit. With the handle held still, both an ordinary rail
+and a spring-loaded rail explain the video.
+
+New observation — The drawer retracts. Append the release action and the observed motion
+to the model’s context.
+
+Revised action — Keep a grip. To keep the drawer open for inspection, maintain the grasp
+and counter the spring.
+
+The goal is real-time adaptation through the model’s context. The recorded trial can
+also become training data for a later model update.
+
+11. A world model for robotics teams.
+
+Start with teams deploying the same robot across workcells where fixtures, friction, and
+object behavior change.
+
+Proposed first product — Adaptation from a few trials. A team supplies video and action
+logs. PSI proposes a probe, forecasts its outcomes, and revises the next action from the
+robot’s observation.
+
+First pilot — On unfamiliar drawers, count the trials and extra demonstrations needed to
+reach a fixed success rate. Compare with a behavior-cloned policy on the same robot and
+hardware budget.
+
+Alternate order, scene first: 01, 10, 09, 02, 03, 05, 06, 07, 04, 08, 11.
