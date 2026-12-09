@@ -3,10 +3,14 @@
   const slides = Array.from(deck.querySelectorAll('.slide'));
   const byId = new Map(slides.map(slide => [slide.dataset.id, slide]));
   const canonicalOrder = slides.map(slide => slide.dataset.id);
-  const routes = {
-    thesis: canonicalOrder,
-    scene: ['cover', 'reality', 'robotics', 'requirements', 'exploration', 'curiosity', 'adapt', 'advantages', 'tokens', 'prompts', 'recipe', 'evidence', 'controls', 'refinery', 'company', 'body']
-  };
+  const routes = {thesis: canonicalOrder};
+  if (deck.dataset.scene) routes.scene = deck.dataset.scene.split(' ');
+  const edition = document.body.dataset.edition;
+  const buildStatus = document.getElementById('build-status');
+  const buildsById = new Map(slides.map(slide => [slide.dataset.id, [...slide.querySelectorAll('[data-build]')]]));
+  let build = 1;
+  const buildCount = key => Math.max(1, ...buildsById.get(key).map(el => Number(el.dataset.build)));
+  const fragmentFor = (key, stage = 1) => route + '/' + key + (stage > 1 ? '/' + stage : '');
   const summaries = {
     thesis: 'Introduce the PSI exploration experiment, then walk through the three model advantages.',
     scene: 'Follow the same opening, then explore the drawer example before the model details.'
@@ -64,10 +68,11 @@
   }
 
   function show() {
-    const [requestedRoute, target] = location.hash.slice(1).split('/');
+    const [requestedRoute, target, requestedBuild] = location.hash.slice(1).split('/');
+    const previousId = id;
     route = Object.hasOwn(routes, requestedRoute) ? requestedRoute : 'thesis';
     const aliases = {signals: 'reality', people: 'robotics'};
-    id = Object.hasOwn(aliases, target) ? aliases[target] : target;
+    id = byId.has(target) ? target : aliases[target] || target;
     const inGallery = id === 'gallery' && !thumbnail;
     if (!inGallery && !byId.has(id)) id = 'cover';
     document.body.classList.toggle('in-gallery', inGallery);
@@ -75,31 +80,51 @@
     slides.forEach(slide => slide.classList.toggle('active', slide.dataset.id === id));
     if (inGallery) {
       buildGallery();
-      document.title = 'Slide gallery · PSI Curiosity';
+      document.title = 'Slide gallery · ' + edition;
     } else {
       lastSlide = id;
       const idx = routes[route].indexOf(id);
-      prev.disabled = idx === 0;
-      next.disabled = idx === routes[route].length - 1;
+      const total = buildCount(id);
+      build = thumbnail ? total : Math.min(total, Math.max(1, Number.parseInt(requestedBuild, 10) || 1));
+      for (const el of buildsById.get(id)) {
+        const stage = Number(el.dataset.build);
+        el.classList.toggle('pending-build', stage > build);
+        el.classList.toggle('current-build', stage === build && !thumbnail);
+      }
+      buildStatus.hidden = total < 2;
+      buildStatus.textContent = total > 1 ? 'Step ' + build + '/' + total : '';
+      prev.disabled = idx === 0 && build === 1;
+      next.disabled = idx === routes[route].length - 1 && build === total;
       document.getElementById('count').textContent = number(id) + ' / ' + slides.length;
       document.getElementById('chapter').textContent = byId.get(id).dataset.section.split(' · ')[0];
-      document.title = number(id) + '. ' + byId.get(id).dataset.name + ' · PSI Curiosity';
+      document.title = number(id) + '. ' + byId.get(id).dataset.name + ' · ' + edition;
     }
-    galleryLink.href = '#' + route + '/' + (inGallery ? lastSlide : 'gallery');
+    galleryLink.href = '#' + (inGallery ? fragmentFor(lastSlide, build) : fragmentFor('gallery'));
     galleryLink.querySelector('span').textContent = inGallery ? 'Present' : 'Gallery';
     document.querySelector('.brand').href = '#' + route + '/cover';
     if (outline.open) outline.close();
-    window.scrollTo(0, 0);
+    for (const video of deck.querySelectorAll('video')) {
+      if (inGallery || id !== video.closest('.slide').dataset.id || thumbnail) video.pause();
+      else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
+    }
+    if (previousId !== id || inGallery) window.scrollTo(0, 0);
+    else if (build > 1 && matchMedia('(max-width: 590px)').matches) {
+      const current = byId.get(id).querySelector('.current-build');
+      if (current && current.getBoundingClientRect().bottom > innerHeight - 60) current.scrollIntoView({block:'center'});
+    }
   }
 
   function step(delta) {
     const order = routes[route];
     const target = order[order.indexOf(id) + delta];
-    if (target) location.hash = route + '/' + target;
+    const nextBuild = build + delta;
+    if (nextBuild >= 1 && nextBuild <= buildCount(id)) location.hash = fragmentFor(id, nextBuild);
+    else if (target) location.hash = fragmentFor(target, delta < 0 ? buildCount(target) : 1);
   }
   function fillOutline(selected) {
     document.querySelectorAll('[data-route]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.route === selected)));
-    document.getElementById('route-summary').textContent = summaries[selected];
+    const summary = document.getElementById('route-summary');
+    if (summary) summary.textContent = summaries[selected];
     document.getElementById('outline-list').replaceChildren(...routes[selected].map(key => {
       const li = document.createElement('li'), a = document.createElement('a'), n = document.createElement('span');
       a.href = '#' + selected + '/' + key;
@@ -122,14 +147,14 @@
   prev.addEventListener('click', () => step(-1));
   next.addEventListener('click', () => step(1));
   document.addEventListener('keydown', e => {
-    if (e.ctrlKey || e.altKey || e.metaKey || outline.open || thumbnail) return;
+    if (e.target.closest('video') || e.ctrlKey || e.altKey || e.metaKey || outline.open || thumbnail) return;
     if (e.key.toLowerCase() === 'g' || (id === 'gallery' && e.key === 'Escape')) { galleryLink.click(); return; }
     if (e.key.toLowerCase() === 'o') { outlineButton.click(); return; }
     if (id === 'gallery' || (e.key === ' ' && ['BUTTON','A'].includes(e.target.tagName))) return;
     if (['ArrowRight','PageDown',' '].includes(e.key)) { e.preventDefault(); step(1); }
     if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); step(-1); }
     if (e.key === 'Home') { e.preventDefault(); location.hash = route + '/cover'; }
-    if (e.key === 'End') { e.preventDefault(); location.hash = route + '/body'; }
+    if (e.key === 'End') { e.preventDefault(); location.hash = fragmentFor(routes[route].at(-1)); }
   });
   let touch = null;
   deck.addEventListener('touchstart', e => { touch = e.touches.length === 1 ? [e.touches[0].clientX,e.touches[0].clientY] : null; }, {passive:true});

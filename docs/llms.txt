@@ -1,7 +1,10 @@
 # PSI Curiosity
 
-> A 16-slide draft pitch about reality as a verifier, PSI curiosity experiments, and a small, soft humanoid. The PSI section covers any-to-any modeling, GPT-style training and uncertainty, and extracting and reusing intermediates. The IntPhys2 plot contains measured snapshots. The other three plots and the body design are illustrative.
+Two editable web presentations share this site. Each includes a numbered gallery and an agent-readable text edition.
 
-- [Full numbered slide text](https://klemenkotar.github.io/psi-curiosity-pitch/PSI-Curiosity.txt)
-- [Numbered slide gallery](https://klemenkotar.github.io/psi-curiosity-pitch/#thesis/gallery)
-- [Web presentation](https://klemenkotar.github.io/psi-curiosity-pitch/)
+- [PSI first, 20 slides](https://klemenkotar.github.io/psi-curiosity-pitch/)
+- [PSI first, numbered outline](https://klemenkotar.github.io/psi-curiosity-pitch/PSI-first-outline.txt)
+- [PSI first, full text](https://klemenkotar.github.io/psi-curiosity-pitch/PSI-Curiosity.txt)
+- [How to Raise Your Robot Toddler, 12 slides](https://klemenkotar.github.io/psi-curiosity-pitch/toddler.html)
+- [Robot toddler, numbered outline](https://klemenkotar.github.io/psi-curiosity-pitch/Robot-toddler-outline.txt)
+- [Robot toddler, full text](https://klemenkotar.github.io/psi-curiosity-pitch/Robot-toddler.txt)

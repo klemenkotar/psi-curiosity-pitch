@@ -1,0 +1,22 @@
+PSI first | Learning from reality
+
+01. Two sets of tasks. Show where human demonstrations and verifiable rewards let current models learn. Animate the part of each set they cover.
+02. Reality is the verifier. Add the third set. A model can imagine a hundred handoffs while a person reaches for one cup.
+03. Raising a robot at home. A child knocks something over, watches how people react, and adjusts. A robot sharing a kitchen needs that kind of feedback, too.
+04. Two things a robot needs. A curiosity drive that picks a worthwhile experiment, and a forgiving body built to play hard.
+05. How PSI chooses an experiment. Sample 16 feasible motions, predict what would move, then try one second and observe the box.
+06. Three advantages of PSI. Any modality in or out, GPT-style prediction and uncertainty, and controls the model can extract from video.
+07. Any modality in, any modality out. Images, flow, depth, segments, and actions share a discrete vocabulary.
+08. One drawer, three prompts. Ask what happens next, which action to take, or how much time remains.
+09. The GPT recipe. Learn from internet observations and demonstrations, then propose reachable goals for RL self-play.
+10. What improves as loss falls? Show measured 8B IntPhys2 checkpoints. Show the direction to test for flow, depth, and segmentation.
+11. Extract a control and feed it back in. Change a motion patch, object mask, or depth patch and inspect the future it produces.
+12. Discover the next control. Learn a drawer's rail axis from video and edit its travel distance on a new drawer.
+13. Which action would teach us the most? Holding a drawer leaves two mechanisms possible. A brief release distinguishes them.
+14. The drawer springs back. Append the observation and revise the next action while the robot is still at the drawer.
+15. From a drawer to a shared table. Measure adaptation in physical trials, then test whether a robot learns when a person is ready for it to let go.
+16. A body built to play hard. Show the padded, toddler-scale concept and its compliant three-finger hands.
+17. Timelines. Year 1: a curious toddler. Year 2: living with humans. Year 3: getting to work with design partners.
+18. The Team. Klemen Kotar and Dan Yamins. The draft proposes 30 people over the first 18 months.
+19. The Ask. Proposed $100M Series A: $50M pretraining, $20M post-training and deployment, $15M hardware, and $15M operations.
+20. Through the robot's eyes. Close on the 60-second crop of the supplied 30-minute tabletop session.

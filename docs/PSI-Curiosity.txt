@@ -1,65 +1,52 @@
-PSI CURIOSITY | DRAFT COMPANY PITCH
-
-Slide numbers match the gallery.
+PSI FIRST | FULL SLIDE TEXT
 
 01. Current AI models can be fit to two sets of tasks.
 
-Tasks with ample human demonstrations
+Tasks with ample human demonstrations: When people have shown how to do something many times, a model can learn to imitate them.
 
-When people have shown how to do something many times, a model can learn to imitate
-them.
+Tasks with strong verifiers: When an environment can reliably score an attempt, a model can practice and improve through reinforcement learning.
 
-Tasks with strong verifiers
+Coverage of current models
 
-When an environment can reliably score an attempt, a model can practice and improve
-through reinforcement learning.
-
-Diagram: two partially overlapping circles. A colored area grows to cover part of each
-set.
+Two overlapping circles. Model coverage grows across part of each set.
 
 02. For a third set of tasks, reality is the verifier.
 
-Did the cup slip? Did the person take its weight? The answer arrives when the
-interaction happens.
+Did the cup slip? Did the person take its weight? The answer arrives when the interaction happens.
 
-A model can imagine a hundred handoffs while a person reaches for one cup. Reality moves
-at its own speed. Physical feedback quickly becomes the bottleneck.
+A model can imagine a hundred handoffs while a person reaches for one cup. Reality moves at its own speed. Physical feedback quickly becomes the bottleneck.
 
-Diagram: a third circle, reality, overlaps both the human-demonstration and
-verifiable-task circles.
+Coverage of current models Physical feedback
 
-03. We want robots to share everyday life with people.
+A third circle for reality intersects the first two.
 
-We believe robotics belongs in the third set. Simulation can teach the reach and grasp.
-It still misses details that decide whether a complicated task succeeds, especially when
-a person is involved.
+03. What would it take to raise a robot at home?
 
-In a kitchen, someone might pause, change their grip, or pull away. A robot handing over
-a mug has to feel when the other person has taken its weight.
+Children knock things over, watch how people react, and adjust. We want robots to learn through the same messy, curious exploration.
+
+Simulation can teach a reach. In a kitchen, someone might pause or pull away. A robot handing over a mug has to feel when the other person takes its weight.
+
+A handoff in a shared kitchen
 
 04. Real-world exploration takes two things.
 
-Robots will need to try unfamiliar actions to learn how the world responds. Each attempt
-costs time, and someone may be standing within reach.
+Robots will need to try unfamiliar actions to learn how the world responds. Each attempt costs time, and someone may be standing within reach.
 
 The curiosity drive
 
 Choose an experiment worth doing.
 
-Use a world model to find an action whose outcome would change what the robot believes
-or does next.
+Use a world model to find an action whose outcome would change what the robot believes or does next.
 
 The physical body
 
-Make room for mistakes.
+Build a body that can play hard.
 
-Give the robot a light, padded body that can take a tumble, with gentle hands that limit
-what an exploratory reach can do to a person or an object.
+Give the robot a light, padded body that can take a tumble, with gentle hands that limit what an exploratory reach can do to a person or an object.
 
 05. How does PSI choose its next experiment?
 
-In our tabletop box simulation, PSI chooses among plausible arm motions before spending
-a trial. We can change what it is curious about by changing the prediction target.
+In our tabletop box simulation, PSI chooses among plausible arm motions before spending a trial. We can change what it is curious about by changing the prediction target.
 
 Propose
 
@@ -71,18 +58,15 @@ Predict
 
 Find uncertain motion.
 
-For each action, predict future optical flow. Rank candidates by uncertainty in the most
-uncertain patches. A comparison uses future RGB instead.
+For each action, predict future optical flow. Rank candidates by uncertainty in the most uncertain patches. A comparison uses future RGB instead.
 
 Observe
 
 Try one second.
 
-Execute the selected motion and observe the box. Record contact afterward to evaluate
-what the robot explored.
+Execute the selected motion and observe the box. Record contact afterward to evaluate what the robot explored.
 
-On Rene, we also replayed recorded arm motions and compared PSI’s uncertainty before a
-move with how surprising the next camera frame actually was.
+On Rene, we also replayed recorded arm motions and compared PSI’s uncertainty before a move with how surprising the next camera frame actually was.
 
 06. Three advantages of PSI.
 
@@ -94,20 +78,15 @@ Change which tokens you give and which you ask the model to predict.
 
 It fits the GPT recipe.
 
-Next-token prediction gives us a loss we can track as we scale and uncertainty we can
-read at every step.
+Next-token prediction gives us a loss we can track as we scale and uncertainty we can read at every step.
 
 It extracts its own intermediates.
 
 Read motion, depth, or a mask out of video. Feed it back in to steer a prediction.
 
-07. Any modality in, any modality out.
+07. Any modality in, any modality out. (PSI advantage 1)
 
-PSI advantage 1 of 3
-
-Images, flow, depth, segments, and actions are discrete tokens. Each uses the full
-shared model as input or output. A prompt picks which tokens to give, which to predict,
-and where in the scene they belong.
+Images, flow, depth, segments, and actions are discrete tokens. Each uses the full shared model as input or output. A prompt picks which tokens to give, which to predict, and where in the scene they belong.
 
 Image
 
@@ -119,26 +98,21 @@ Segment
 
 Action
 
-Predict the future: Frame + pull action → future frame
+Predict the future Frame + pull action → future frame
 
-Infer an action: Frame + desired future → action
+Infer an action Frame + desired future → action
 
-A single motion patch over the knob can condition a prediction while the model fills in
-the rest of the frame.
+A single motion patch over the knob can condition a prediction while the model fills in the rest of the frame.
 
-08. One drawer, three prompts.
+08. One drawer, three prompts. (PSI advantage 1)
 
-PSI advantage 1 of 3
-
-Keep the checkpoint and scene fixed. Changing the conditioning and requested output
-turns prediction into action selection or progress tracking.
+Keep the checkpoint and scene fixed. Changing the conditioning and requested output turns prediction into action selection or progress tracking.
 
 World model
 
 “What if I pull?”
 
-Give the current frame and a pull action. Request future frames showing how the drawer
-might move.
+Give the current frame and a pull action. Request future frames showing how the drawer might move.
 
 Policy
 
@@ -150,24 +124,19 @@ Progress
 
 “How close am I?”
 
-Give the recent frames and the same goal. Request the estimated time remaining to reach
-it.
+Give the recent frames and the same goal. Request the estimated time remaining to reach it.
 
 Every token is discrete, so every prediction is a distribution we can inspect.
 
-09. From internet video to self-play.
+09. From internet video to self-play. (PSI advantage 2)
 
-PSI advantage 2 of 3
-
-The LLM recipe starts by predicting observed tokens, then improves behavior with
-reinforcement learning. PSI applies that sequence to perception and action.
+The LLM recipe starts by predicting observed tokens, then improves behavior with reinforcement learning. PSI applies that sequence to perception and action.
 
 Pretraining · cross-entropy
 
 Learn what usually happens.
 
-Predict missing or future tokens across large-scale internet observations. When
-demonstrations include actions, train on those actions by behavior cloning.
+Predict missing or future tokens across large-scale internet observations. When demonstrations include actions, train on those actions by behavior cloning.
 
 Observed tokens → Next token
 
@@ -175,22 +144,27 @@ Proposed next stage · RL
 
 Generate the next challenge.
 
-In self-play, one prompt proposes a reachable goal and another tries to reach it.
-Compare the observed outcome with the goal and reinforce successful behavior.
+In self-play, one prompt proposes a reachable goal and another tries to reach it. Compare the observed outcome with the goal and reinforce successful behavior.
 
 Propose → Attempt → Score ↺
 
-10. What improves as prediction loss falls?
+10. What improves as prediction loss falls? (PSI advantage 2)
 
-PSI advantage 2 of 3
+Train on discrete next tokens. At every step, token probabilities give the likelihood of each outcome. Their entropy measures how uncertain the model is about the future.
 
-Train on discrete next tokens. At every step, token probabilities give the likelihood of
-each outcome. Their entropy measures how uncertain the model is about the future.
+With pointer tokens, every task uses one autoregressive sequence and the same full causal mask.
 
-With pointer tokens, every task uses one autoregressive sequence and the same full
-causal mask.
+Measured · 8B IntPhys2 Pair accuracy (%)
 
-IntPhys2: Pair accuracy (%) (Measured · 8B).
+Hypothesis Flow extraction Endpoint error (px)
+
+Hypothesis Depth prediction Absolute relative error
+
+Hypothesis Segmentation Mean IoU
+
+CE loss decreases to the right. Dots are five measured 8B training snapshots. Dashed curves show the trends we want to test.
+
+Lower RGB loss tracks higher IntPhys2 accuracy across these snapshots. With depth, the 32B model reaches 83.9% pair accuracy.
 
 Measured 8B snapshots (CE in nats/token, then IntPhys2 pair accuracy):
   8B v5 · 1.3M: 5.3084, 63.33%
@@ -199,25 +173,9 @@ Measured 8B snapshots (CE in nats/token, then IntPhys2 pair accuracy):
   8B · 128k · 752k: 5.1559, 67.14%
   8B · 32k · 750k: 5.1412, 72.14%
 
-Flow extraction: Endpoint error (px) (Mockup).
+11. Extract a control, then feed it back in. (PSI advantage 3)
 
-Depth prediction: Absolute relative error (Mockup).
-
-Segmentation: Mean IoU (Mockup).
-
-CE loss decreases to the right. Dots are five measured 8B training snapshots. Dashed
-curves are figure mockups awaiting checkpoint values.
-
-Lower RGB loss tracks higher IntPhys2 accuracy across these snapshots. With depth, the
-32B model reaches 83.9% pair accuracy.
-
-11. Extract a control, then feed it back in.
-
-PSI advantage 3 of 3
-
-Robot action logs are rich but cover few places. Video covers many more and usually
-comes unlabeled. Many pipelines add labels with external extractors. PSI can predict
-flow, depth, and segments itself, then check whether editing one steers the next frame.
+Robot action logs are rich but cover few places. Video covers many more and usually comes unlabeled. Many pipelines add labels with external extractors. PSI can predict flow, depth, and segments itself, then check whether editing one steers the next frame.
 
 Motion patch
 
@@ -231,30 +189,23 @@ Depth patch
 
 Bring the face closer in depth to change its predicted position.
 
-Same 8B checkpoint. On IntPhys2, pair accuracy rises from 72.6% with RGB alone to 74.3%
-when PSI also predicts depth.
+Same 8B checkpoint. On IntPhys2, pair accuracy rises from 72.6% with RGB alone to 74.3% when PSI also predicts depth.
 
-The loop we want to test: lower loss → better intermediates → better control → better
-examples for the next model.
+The loop we want to test: lower loss → better intermediates → better control → better examples for the next model.
 
-12. What comes after flow and depth?
+12. What comes after flow and depth? (PSI advantage 3)
 
-PSI advantage 3 of 3
-
-A good intermediate turns a recurring change in video into something a prompt can
-control.
+A good intermediate turns a recurring change in video into something a prompt can control.
 
 Candidate program
 
 slide(part, axis, distance)
 
-Fit the rail axis from clips. Change the distance on a new drawer and check that only
-the drawer face moves.
+Fit the rail axis from clips. Change the distance on a new drawer and check that only the drawer face moves.
 
 Easy to see, hard to extract
 
-Which part is binding when a drawer sticks? A person can point to it without a
-ready-made extractor.
+Which part is binding when a drawer sticks? A person can point to it without a ready-made extractor.
 
 Recognizable, hard to define
 
@@ -262,39 +213,33 @@ The hesitation before someone lets go of a cup.
 
 Useful before we can name it
 
-A learned feature qualifies if editing it improves prediction or gives finer control,
-even when people never use it consciously.
+A learned feature qualifies if editing it improves prediction or gives finer control, even when people never use it consciously.
 
 13. Which action would teach us the most?
 
-Sample plausible actions from the policy. For each one, predict a distribution of
-futures. High outcome entropy can flag a question worth testing.
+Sample plausible actions from the policy. For each one, predict a distribution of futures. High outcome entropy can flag a question worth testing.
 
 Hold the drawer → Stays open
 
 Release briefly → stays open or springs back.
 
-Illustrative decision
+The drawer test
 
 Release distinguishes two mechanisms.
 
-Both a plain rail and a spring return can look stable while held. A brief release
-reveals which mechanism fits this drawer.
+Both a plain rail and a spring return can look stable while held. A brief release reveals which mechanism fits this drawer.
 
-Prioritize uncertainty an observation can resolve. Random flicker can also have high
-entropy.
+Prioritize uncertainty an observation can resolve. Random flicker can also have high entropy.
 
 14. The drawer springs back. Now what?
 
-A robot expecting a plain rail lets go. The drawer starts to close. That single
-observation changes the plan for the very next action.
+A robot expecting a plain rail lets go. The drawer starts to close. That single observation changes the plan for the very next action.
 
 Before the probe
 
 Two futures fit.
 
-With the handle held still, both an ordinary rail and a spring-loaded rail explain the
-video.
+With the handle held still, both an ordinary rail and a spring-loaded rail explain the video.
 
 New observation
 
@@ -308,48 +253,94 @@ Keep a grip.
 
 To keep the drawer open for inspection, maintain the grasp and counter the spring.
 
-The goal is real-time adaptation through the model’s context. The recorded trial can
-also become training data for a later model update.
+The goal is real-time adaptation through the model’s context. The recorded trial can also become training data for a later model update.
 
 15. From a drawer to a shared table.
 
-A useful curiosity drive should reduce the number of physical trials a robot needs in a
-new setting.
+A useful curiosity drive should reduce the number of physical trials a robot needs in a new setting.
 
 First test
 
 Measure the cost of adaptation.
 
-Present an unfamiliar drawer. Compare PSI with a behavior-cloned policy on the same
-robot. Count trials and extra demonstrations needed to reach the same success rate.
+Present an unfamiliar drawer. Compare PSI with a behavior-cloned policy on the same robot. Count trials and extra demonstrations needed to reach the same success rate.
 
 Then add a person
 
-After contact testing, try a supervised handoff. Vary when the receiver takes the load.
-Measure whether the robot waits, releases cleanly, and adapts on the next attempt.
+After contact testing, try a supervised handoff. Vary when the receiver takes the load. Measure whether the robot waits, releases cleanly, and adapts on the next attempt.
 
-16. A small humanoid built to take a tumble.
+16. A body built to play hard.
 
-A ToddlerBot-like scale gives us a starting point for a lightweight robot that can
-explore in spaces built for people.
+Proposed form · front, profile, and hand detail · open drawing to enlarge
 
-Soft where it makes contact
+A ToddlerBot-like scale gives us a starting point for a lightweight robot that can explore in spaces built for people.
 
-Rounded, replaceable padding over the head, torso, and limbs cushions bumps and protects
-the body in a fall.
+Soft where it makes contact: Rounded, replaceable padding over the head, torso, and limbs cushions bumps and protects the body in a fall.
 
-Three digits on each hand
+Three digits on each hand: Two compliant fingers and an opposing thumb spread the grip across a fragile object.
 
-Two compliant fingers and an opposing thumb spread the grip across a fragile object.
+Low mass and limited force: Keep moving limbs light and cap speed and grip force. Test falls, pinch points, and contact forces before trials with people.
 
-Low mass and limited force
+17. Timelines
 
-Keep moving limbs light and cap speed and grip force. Test falls, pinch points, and
-contact forces before trials with people.
+Three milestones guide the proposed hardware and model development.
 
-Blueprint: front and profile views of a small padded humanoid, with an enlarged
-three-finger hand.
+Year 1
 
-Drawer first: 01, 02, 03, 04, 05, 13, 14, 06, 07, 08, 09, 10, 11, 12, 15, 16.
+A curious toddler
 
-Scaling dots: five 8B training snapshots. CE measures RGB cross-entropy on a fixed sample from pretraining sources. The final PSI model scores use the separate December 2026 IntPhys2 evaluation draft.
+Build the crawling platform and its world model. Show free exploration and a simple goal in an unfamiliar room.
+
+Year 2
+
+Living with humans
+
+Give the next body more dexterity. Train for multi-step manipulation and learn alongside people.
+
+Year 3
+
+Getting to work
+
+Develop an adult-scale platform that follows spoken goals and adapts on site. Target the first paid design-partner pilots.
+
+18. The Team
+
+Proposed leadership
+
+Klemen Kotar / Dan Yamins
+
+The 18-month hiring plan brings the people building the body into the same team as the people training its world model.
+
+30 people at planned staffing
+
+World modeling and data: 7 modeling · 3 data
+
+Robot hardware, software, and design: 7 hardware · 3 software and firmware · 2 industrial design
+
+Infrastructure and fleet tools: 2 infrastructure · 2 product and fleet
+
+Leadership and operations: 2 executive · 2 operations
+
+19. The Ask
+
+Proposed Series A
+
+$100M
+
+Build the first toddler-scale robot, train the world model that drives it, and put the two together on a play mat.
+
+Proposed use of funds
+
+$50M: Foundation world-model pretraining
+
+$20M: Post-training, embodied RL, and deployment
+
+$15M: Robot hardware, prototyping, and testing
+
+$15M: Operations for 18 months, including $12M for staffing
+
+20. Through the robot’s eyes.
+
+Left wrist / right wrist 30 minutes in 60 seconds
+
+Video: 30-minute tabletop session sped up to 60 seconds, showing both wrist-camera views. robot-wrist-views.mp4

@@ -1,4 +1,4 @@
-/* Editable schematic figures. All illustrations and chart traces are mockups. */
+/* Editable slide diagrams and scaling plots. */
 (() => {
   const ink = 'var(--diagram-ink, #354039)', quiet = 'var(--diagram-quiet, #879185)', paper = 'var(--diagram-paper, #f7f7ed)', orange = 'var(--diagram-orange, #bf461e)';
   const line = (x1,y1,x2,y2,stroke=ink,extra='') =>
@@ -48,11 +48,11 @@
       +path('M65 56l49 21 81-21',ink,'none',1.3)
       +gripper(94,44)+arrow(42,75,22,-6),
       'An arm approaching the edge of a closed tabletop box'),
-    rgb:()=>wrap(drawer(25),'Schematic image of the open drawer'),
+    rgb:()=>wrap(drawer(25),'Open drawer'),
     flow:()=>{let v=baseGrid;for(let x=49;x<213;x+=25)for(let y=34;y<120;y+=22){const moving=x>85&&x<185&&y>58;v+=arrow(x,y,moving?14:3,moving?6:1,moving?orange:quiet,moving?2:1.4)}return wrap(v,'Sparse vectors showing the drawer moving outward')},
     depth:()=>wrap(drawer(25,'depth'),'Relative-depth rendering with the front face nearest'),
     mask:()=>wrap(drawer(25,'mask'),'Segmentation rendering with the drawer face highlighted'),
-    action:()=>wrap(baseGrid+path('M25 103h42q8 0 11-7l15-45q3-8 12-8h42q7 0 12 9l18 30q3 6 12 6h44',orange,'none',3)+path('M25 112h80q10 0 16-6l22-21q4-4 10-4h78',ink,'none',2),'Schematic action-token trajectory'),
+    action:()=>wrap(baseGrid+path('M25 103h42q8 0 11-7l15-45q3-8 12-8h42q7 0 12 9l18 30q3 6 12 6h44',orange,'none',3)+path('M25 112h80q10 0 16-6l22-21q4-4 10-4h78',ink,'none',2),'Action-token trajectory'),
     predict:()=>wrap(drawer(30)+arrow(173,98,32,12),'Predicted outward motion of the drawer'),
     act:()=>wrap(drawer(13)+gripper(164,77)+arrow(216,42,-28,10),'Gripper approaching the handle'),
     progress:()=>wrap(drawer(21)+line(68,123,210,123,quiet,'stroke-width="1.6"')+line(68,123,147,123,orange,'stroke-width="3"')+path('M68 119v8m142-8v8',quiet)+`<circle cx="147" cy="123" r="4" fill="${orange}"/>`,'Current drawer travel relative to a target'),
@@ -80,7 +80,7 @@
     node.innerHTML=images[name]?images[name]():lesson(name);
   });
   // Fixed-set RGB CE and IntPhys2 pair accuracy for the five 8B training snapshots.
-  // Mock panels share the decreasing CE direction and carry no checkpoint observations.
+  // Hypothesis panels share the decreasing CE direction and carry no checkpoint observations.
   const snapshots = [
     {name:'4k context, 700k steps', ce:5.3064464, accuracy:63.5714},
     {name:'32k context, 750k steps', ce:5.1412109, accuracy:72.1429},
@@ -90,9 +90,9 @@
   ];
   const scales = {
     physics: {ticks:[55,65,75], label:'IntPhys2 measured pair accuracy, percent'},
-    flow: {ticks:[0,2,4,6], label:'Flow endpoint error in pixels, schematic', falling:true},
-    depth: {ticks:[0,0.1,0.2,0.3], label:'Absolute relative depth error, schematic', falling:true},
-    segment: {ticks:[0,0.5,1], label:'Segmentation mean intersection over union, schematic', falling:false}
+    flow: {ticks:[0,2,4,6], label:'Flow endpoint error in pixels, hypothesized trend', falling:true},
+    depth: {ticks:[0,0.1,0.2,0.3], label:'Absolute relative depth error, hypothesized trend', falling:true},
+    segment: {ticks:[0,0.5,1], label:'Segmentation mean intersection over union, hypothesized trend', falling:false}
   };
   function scalingPlot(metric) {
     const spec = scales[metric], ticks = spec.ticks;

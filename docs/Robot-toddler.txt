@@ -1,0 +1,191 @@
+HOW TO RAISE YOUR ROBOT TODDLER | FULL SLIDE TEXT
+
+01. How to raise your robot toddler.
+
+Children crawl into furniture, knock things over, watch how people react, and adjust. They learn how the world works by playing.
+
+We want a soft, toddler-scale robot to grow up around people and learn from that same mix of exploration, collaboration, and feedback.
+
+A handoff at home
+
+02. Why now?
+
+World models can predict what might happen when a robot acts. That gives an old idea in developmental learning a concrete experiment.
+
+The model
+
+Imagine the next few seconds.
+
+From one observation, predict several futures. What happens if I push here? Which outcome am I least sure about?
+
+The body
+
+Find out through play.
+
+A low-power, compliant body can try the push. Touch and video show what actually moved. Design the next model and the next body around what those trials teach us.
+
+03. Put a curious toddler on a play mat.
+
+Our first target is a soft crawling robot that can work its way through the everyday objects in reach.
+
+Find a toy.
+
+Crawl toward the nearest unfamiliar object.
+
+Give it a nudge.
+
+Push, tip, or shake it. Watch how it responds.
+
+Move on.
+
+When one toy becomes predictable, look for the next surprise.
+
+04. Give the new object “digital sugar.”
+
+Attach a reward to the object and ask the same model to switch from curious play to purposeful search.
+
+Give it value.
+
+Introduce a new object on the floor and reward the robot for reaching it.
+
+Hide it.
+
+Put the object behind a barrier. Can the robot look for it from another angle?
+
+Close the lid.
+
+Put it inside a container. Can the robot discover that opening the lid brings the object within reach?
+
+05. A body built to play hard.
+
+Front, side, and hand detail
+
+Start low to the ground.: The proposed first body weighs about 10 kg and primarily crawls. Rounded padding and force-capped, compliant joints make falls more forgiving.
+
+Feel what happened.: Joint sensing, touch in the hands, two eye cameras, and microphones give the robot feedback about contact and people.
+
+Find the charging stool.: When its battery runs low, the robot should learn to find and dock at its own little stool.
+
+06. A world model with curiosity.
+
+One autoregressive model reads perception and action as a single stream. A prompt chooses what the model predicts next.
+
+Learn
+
+Watch the world.
+
+Pretrain on internet video to learn how objects move, how people react, and what changes after contact.
+
+Imagine
+
+Predict several futures.
+
+The model assigns probabilities to possible next tokens. Their entropy tells us where its predictions spread out.
+
+Act
+
+Move a limb.
+
+The same stream can produce a low-level motor command. The next camera frame and touch reading become its context.
+
+07. How a robot picks its next move.
+
+Suppose a gripper is holding a drawer open. A plain rail and a spring return look alike until the robot does something that tells them apart.
+
+Imagine.
+
+Compare holding still with a brief release. Only the release has two distinct possible outcomes.
+
+Try.
+
+Release briefly and watch. The drawer begins to close.
+
+Update.
+
+Use the new observation to choose a grip that counters the spring.
+
+08. Timelines
+
+Three milestones guide the proposed hardware and model development.
+
+Year 1
+
+A curious toddler
+
+Build the crawling platform and its world model. Show free exploration and a simple goal in an unfamiliar room.
+
+Year 2
+
+Living with humans
+
+Give the next body more dexterity. Train for multi-step manipulation and learn alongside people.
+
+Year 3
+
+Getting to work
+
+Develop an adult-scale platform that follows spoken goals and adapts on site. Target the first paid design-partner pilots.
+
+09. Start where the room keeps changing.
+
+We want one adaptable platform that can learn a new setting through experience. The first design partners would put that claim to a practical test.
+
+First pilots
+
+Services and consumer-facing businesses
+
+Start with a bounded task where people, objects, or routines vary. Count the trials it takes to adapt.
+
+Next settings
+
+Care and assisted living
+
+Explore tasks with frequent human handoffs once contact behavior and reliability have been tested.
+
+Longer term
+
+The home
+
+Bring the same approach to rooms, objects, and routines a robot may never have encountered before.
+
+10. The Team
+
+Proposed leadership
+
+Klemen Kotar / Dan Yamins
+
+The 18-month hiring plan brings the people building the body into the same team as the people training its world model.
+
+30 people at planned staffing
+
+World modeling and data: 7 modeling · 3 data
+
+Robot hardware, software, and design: 7 hardware · 3 software and firmware · 2 industrial design
+
+Infrastructure and fleet tools: 2 infrastructure · 2 product and fleet
+
+Leadership and operations: 2 executive · 2 operations
+
+11. The Ask
+
+Proposed Series A
+
+$100M
+
+Build the first toddler-scale robot, train the world model that drives it, and put the two together on a play mat.
+
+Proposed use of funds
+
+$50M: Foundation world-model pretraining
+
+$20M: Post-training, embodied RL, and deployment
+
+$15M: Robot hardware, prototyping, and testing
+
+$15M: Operations for 18 months, including $12M for staffing
+
+12. Through the robot’s eyes.
+
+Left wrist / right wrist 30 minutes in 60 seconds
+
+Video: 30-minute tabletop session sped up to 60 seconds, showing both wrist-camera views. robot-wrist-views.mp4
