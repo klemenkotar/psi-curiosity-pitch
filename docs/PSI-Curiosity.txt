@@ -269,19 +269,45 @@ Then add a person
 
 After contact testing, try a supervised handoff. Vary when the receiver takes the load. Measure whether the robot waits, releases cleanly, and adapts on the next attempt.
 
-16. A body built to play hard.
+16. Through the robot’s eyes.
 
-Proposed form · front, profile, and hand detail · open drawing to enlarge
+Left wrist / right wrist 30 minutes in 60 seconds
 
-A ToddlerBot-like scale gives us a starting point for a lightweight robot that can explore in spaces built for people.
+Video: 30-minute tabletop session sped up to 60 seconds, showing both wrist-camera views. robot-wrist-views.mp4
 
-Soft where it makes contact: Rounded, replaceable padding over the head, torso, and limbs cushions bumps and protects the body in a fall.
+17. Curiosity took the playpen apart.
 
-Three digits on each hand: Two compliant fingers and an opposing thumb spread the grip across a fragile object.
+Curiosity alone
 
-Low mass and limited force: Keep moving limbs light and cap speed and grip force. Test falls, pinch points, and contact forces before trials with people.
+Our first version rewarded all exploration. The robot kept hitting the playpen walls until whole sections came down.
 
-17. Timelines
+When we added pain
+
+We gave painful contact a cost. In our later runs, the robot stopped hitting the walls.
+
+It takes contact to learn what hurts. The body needs to let the robot play rough while protecting itself, the room, and the people within reach.
+
+Video: external-camera crop of the early exploration runs. The 164-second source time-lapse plays in 14 seconds. assets/playpen-12x.mp4
+
+18. A body built to play hard.
+
+Gen 0 · proposed specifications
+
+Mass and gait: Approximately 10 kg. Gen 0 primarily crawls, keeping its center of mass low.
+
+Actuation: Low-power, compliant joints with limits on force, speed, and grip.
+
+Hands: Three digits per hand: two compliant fingers and an opposing thumb. Tactile sensing registers contact.
+
+Perception: Two eye cameras, microphones, and whole-body joint-position sensing.
+
+Contact surfaces: Rounded, replaceable padding over an impact-tolerant structure. Covered joints guard pinch points.
+
+Charging: A low charging stool that the robot learns to find and dock with.
+
+Blueprint: front and side views, with a detail of the three-digit hand.
+
+19. Timelines
 
 Three milestones guide the proposed hardware and model development.
 
@@ -303,7 +329,7 @@ Getting to work
 
 Develop an adult-scale platform that follows spoken goals and adapts on site. Target the first paid design-partner pilots.
 
-18. The Team
+20. The Team
 
 Proposed leadership
 
@@ -321,7 +347,7 @@ Infrastructure and fleet tools: 2 infrastructure · 2 product and fleet
 
 Leadership and operations: 2 executive · 2 operations
 
-19. The Ask
+21. The Ask
 
 Proposed Series A
 
@@ -338,9 +364,3 @@ $20M: Post-training, embodied RL, and deployment
 $15M: Robot hardware, prototyping, and testing
 
 $15M: Operations for 18 months, including $12M for staffing
-
-20. Through the robot’s eyes.
-
-Left wrist / right wrist 30 minutes in 60 seconds
-
-Video: 30-minute tabletop session sped up to 60 seconds, showing both wrist-camera views. robot-wrist-views.mp4

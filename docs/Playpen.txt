@@ -1,0 +1,131 @@
+PLAYPEN | FULL SLIDE TEXT
+
+01. What does a robot choose to explore?
+
+Watch from the wrist cameras as the robot reaches, pushes, and changes what it can see.
+
+Left wrist / right wrist 30 minutes in 60 seconds
+
+Video: 30-minute tabletop session sped up to 60 seconds, showing both wrist-camera views. robot-wrist-views.mp4
+
+02. Curiosity took the playpen apart.
+
+Curiosity alone
+
+Our first version rewarded all exploration. The robot kept hitting the playpen walls until whole sections came down.
+
+When we added pain
+
+We gave painful contact a cost. In our later runs, the robot stopped hitting the walls.
+
+It takes contact to learn what hurts. The body needs to let the robot play rough while protecting itself, the room, and the people within reach.
+
+Video: external-camera crop of the early exploration runs. The 164-second source time-lapse plays in 14 seconds. assets/playpen-12x.mp4
+
+03. A body built to play hard.
+
+Gen 0 · proposed specifications
+
+Mass and gait: Approximately 10 kg. Gen 0 primarily crawls, keeping its center of mass low.
+
+Actuation: Low-power, compliant joints with limits on force, speed, and grip.
+
+Hands: Three digits per hand: two compliant fingers and an opposing thumb. Tactile sensing registers contact.
+
+Perception: Two eye cameras, microphones, and whole-body joint-position sensing.
+
+Contact surfaces: Rounded, replaceable padding over an impact-tolerant structure. Covered joints guard pinch points.
+
+Charging: A low charging stool that the robot learns to find and dock with.
+
+Blueprint: front and side views, with a detail of the three-digit hand.
+
+04. Three advantages of PSI.
+
+PSI is the modeling framework we use to implement drives like curiosity and empowerment.
+
+Any modality in, any modality out.
+
+Change which tokens you give and which you ask the model to predict.
+
+It fits the GPT recipe.
+
+Next-token prediction gives us a loss we can track as we scale and uncertainty we can read at every step.
+
+It extracts its own intermediates.
+
+Read motion, depth, or a mask out of video. Feed it back in to steer a prediction.
+
+05. Put a curious toddler on a play mat.
+
+Our first target is a soft crawling robot that can work its way through the everyday objects in reach.
+
+Find a toy.
+
+Crawl toward the nearest unfamiliar object.
+
+Give it a nudge.
+
+Push, tip, or shake it. Watch how it responds.
+
+Move on.
+
+When one toy becomes predictable, look for the next surprise.
+
+06. Timelines
+
+Three milestones guide the proposed hardware and model development.
+
+Year 1
+
+A curious toddler
+
+Build the crawling platform and its world model. Show free exploration and a simple goal in an unfamiliar room.
+
+Year 2
+
+Living with humans
+
+Give the next body more dexterity. Train for multi-step manipulation and learn alongside people.
+
+Year 3
+
+Getting to work
+
+Develop an adult-scale platform that follows spoken goals and adapts on site. Target the first paid design-partner pilots.
+
+07. The Team
+
+Proposed leadership
+
+Klemen Kotar / Dan Yamins
+
+The 18-month hiring plan brings the people building the body into the same team as the people training its world model.
+
+30 people at planned staffing
+
+World modeling and data: 7 modeling · 3 data
+
+Robot hardware, software, and design: 7 hardware · 3 software and firmware · 2 industrial design
+
+Infrastructure and fleet tools: 2 infrastructure · 2 product and fleet
+
+Leadership and operations: 2 executive · 2 operations
+
+08. The Ask
+
+Proposed Series A
+
+$100M
+
+Build the first toddler-scale robot, train the world model that drives it, and put the two together on a play mat.
+
+Proposed use of funds
+
+$50M: Foundation world-model pretraining
+
+$20M: Post-training, embodied RL, and deployment
+
+$15M: Robot hardware, prototyping, and testing
+
+$15M: Operations for 18 months, including $12M for staffing

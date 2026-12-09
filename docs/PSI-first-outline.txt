@@ -15,8 +15,9 @@ PSI first | Learning from reality
 13. Which action would teach us the most? Holding a drawer leaves two mechanisms possible. A brief release distinguishes them.
 14. The drawer springs back. Append the observation and revise the next action while the robot is still at the drawer.
 15. From a drawer to a shared table. Measure adaptation in physical trials, then test whether a robot learns when a person is ready for it to let go.
-16. A body built to play hard. Show the padded, toddler-scale concept and its compliant three-finger hands.
-17. Timelines. Year 1: a curious toddler. Year 2: living with humans. Year 3: getting to work with design partners.
-18. The Team. Klemen Kotar and Dan Yamins. The draft proposes 30 people over the first 18 months.
-19. The Ask. Proposed $100M Series A: $50M pretraining, $20M post-training and deployment, $15M hardware, and $15M operations.
-20. Through the robot's eyes. Close on the 60-second crop of the supplied 30-minute tabletop session.
+16. Through the robot’s eyes. Thirty minutes of tabletop exploration in 60 seconds, from the left and right wrist cameras.
+17. What the playpen taught us. Early exploration rewarded every action and the robot repeatedly hit the walls, damaging the enclosure. After we added a pain signal, it stopped hitting the walls in later runs. This motivates a body that can play rough while protecting itself and others.
+18. Gen 0 hardware specifications. Proposed 10 kg crawling body, compliant force-capped joints, three digits per hand, two eye cameras, tactile and joint sensing, microphones, padded contact surfaces, and a charging stool.
+19. Timelines. Year 1: a curious toddler. Year 2: living with humans. Year 3: getting to work with design partners.
+20. The Team. Klemen Kotar and Dan Yamins. The draft proposes 30 people over the first 18 months.
+21. The Ask. Proposed $100M Series A: $50M pretraining, $20M post-training and deployment, $15M hardware, and $15M operations.

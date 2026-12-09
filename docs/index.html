@@ -16,7 +16,7 @@ if (new URLSearchParams(location.search).get('theme') === 'dark') {
 <link rel="alternate" type="text/plain" href="PSI-Curiosity.txt" title="Full deck in plain text">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="review.css?v=play">
+<link rel="stylesheet" href="review.css?v=playpen">
 <noscript>
 <style>
   #deck { display: block; }
@@ -29,7 +29,7 @@ if (new URLSearchParams(location.search).get('theme') === 'dark') {
 </head>
 <body data-edition="PSI first">
 <header class="topbar"><a class="brand" href="#thesis/cover" aria-label="PSI Curiosity, first slide"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M7 9v7q0 11 13 11t13-11V9M20 6v29"/></svg><b>PSI</b><i></i><span>Curiosity</span></a>
-<nav class="edition-tabs" aria-label="Pitch versions"><a class="edition-link" href="./" aria-current="page">PSI first</a><a class="edition-link" href="toddler.html">Robot toddler</a></nav>
+<nav class="edition-tabs" aria-label="Pitch versions"><a class="edition-link" href="./" aria-current="page">PSI first</a><a class="edition-link" href="toddler.html">Robot toddler</a><a class="edition-link" href="playpen.html">Playpen</a></nav>
 <div class="header-actions">
 <a id="theme-link" class="outline-button theme-link" href="?theme=dark" aria-label="Switch to dark mode">
   <svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.7 12.2A7.1 7.1 0 0 1 7.8 3.3a7.3 7.3 0 1 0 8.9 8.9Z"/></svg>
@@ -38,7 +38,7 @@ if (new URLSearchParams(location.search).get('theme') === 'dark') {
 </a>
 <a class="outline-button gallery-link" id="gallery-link" href="#thesis/gallery"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h5v5H3zm9 0h5v5h-5zM3 12h5v5H3zm9 0h5v5h-5z"/></svg><span>Gallery</span></a>
 <button class="outline-button" id="open-outline" aria-label="Outline" title="Outline" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h2m3 0h9M3 10h2m3 0h9M3 15h2m3 0h9"/></svg><span>Outline</span></button></div></header>
-<main id="deck" aria-label="Pitch deck" data-scene="cover reality robotics requirements exploration curiosity adapt advantages tokens prompts recipe evidence controls refinery company body timeline team ask film">
+<main id="deck" aria-label="Pitch deck" data-scene="cover reality robotics requirements exploration curiosity adapt advantages tokens prompts recipe evidence controls refinery company film playpen body timeline team ask">
 <section class="slide story-split opening" data-id="cover" data-name="Two sets of tasks" data-section="The learning problem">
 <div class="story-copy"><p class="eyebrow">The learning problem</p><h1>Current AI models can be fit to <em>two sets of tasks.</em></h1>
  <dl class="term-list"><div><dt>Tasks with ample human demonstrations</dt><dd>When people have shown how to do something many times, a model can learn to imitate them.</dd></div>
@@ -162,13 +162,26 @@ if (new URLSearchParams(location.search).get('theme') === 'dark') {
 <section class="slide " data-id="company" data-name="A pilot at a shared table" data-section="Proposed pilot">
 <div class="closing"><div><p class="eyebrow">Proposed pilot</p><h2>From a drawer to a shared table.</h2><p class="closing-lede">A useful curiosity drive should reduce the number of physical trials a robot needs in a new setting.</p></div><div class="closing-card"><small>First test</small><h3>Measure the cost of adaptation.</h3><p>Present an unfamiliar drawer. Compare PSI with a behavior-cloned policy on the same robot. Count trials and extra demonstrations needed to reach the same success rate.</p><hr><small>Then add a person</small><p>After contact testing, try a supervised handoff. Vary when the receiver takes the load. Measure whether the robot waits, releases cleanly, and adapts on the next attempt.</p></div></div>
 </section>
-<section class="slide body-slide" data-id="body" data-name="A small, soft exploration body" data-section="Body concept">
-<div class="intro"><p class="eyebrow">The physical body · concept blueprint</p><h2>A body built to play hard.</h2></div>
- <div class="blueprint-layout"><figure><a href="assets/soft-humanoid.svg" target="_blank" rel="noopener" aria-label="Open the full-size humanoid blueprint"><img src="assets/soft-humanoid.svg" alt="Front and side blueprint views of a small padded humanoid, with an enlarged three-finger hand."></a><figcaption>Proposed form · front, profile, and hand detail · open drawing to enlarge</figcaption></figure>
- <div class="body-spec"><p>A ToddlerBot-like scale gives us a starting point for a lightweight robot that can explore in spaces built for people.</p><dl class="term-list"><div><dt>Soft where it makes contact</dt><dd>Rounded, replaceable padding over the head, torso, and limbs cushions bumps and protects the body in a fall.</dd></div>
- <div><dt>Three digits on each hand</dt><dd>Two compliant fingers and an opposing thumb spread the grip across a fragile object.</dd></div>
- <div><dt>Low mass and limited force</dt><dd>Keep moving limbs light and cap speed and grip force. Test falls, pinch points, and contact forces before trials with people.</dd></div></dl></div></div>
+<section class="slide film-slide" data-id="film" data-name="Through the robot’s eyes" data-section="Robot recording">
+<div class="intro"><p class="eyebrow">Robot recording</p><h2>Through the robot’s eyes.</h2></div><figure class="film"><video controls muted playsinline loop preload="none" poster="assets/robot-wrist-poster.webp" aria-label="Time-lapse of the robot’s left and right wrist cameras exploring a tabletop"><source src="assets/robot-wrist-views.mp4" type="video/mp4"><source src="assets/robot-wrist-views.webm" type="video/webm"><a href="assets/robot-wrist-views.mp4">Play the wrist-camera recording</a></video><figcaption><span>Left wrist / right wrist</span><span>30 minutes in 60 seconds</span></figcaption></figure>
 </section>
+<section class="slide playpen-slide" data-id="playpen" data-name="What the playpen taught us" data-section="Robot recording">
+<div class="intro"><p class="eyebrow">The playpen experiment</p><h2>Curiosity took the playpen apart.</h2></div>
+<div class="playpen-layout">
+  <figure class="film playpen-film"><video controls muted playsinline loop preload="none" poster="assets/playpen-still.webp" aria-label="External camera time-lapse of robot arms exploring toys as sections of the playpen wall come down"><source src="assets/playpen-12x.mp4" type="video/mp4"><source src="assets/playpen-12x.webm" type="video/webm"><a href="assets/playpen-12x.mp4">Play the playpen recording</a></video><figcaption><span>Early exploration · external camera</span><span>14 s</span></figcaption></figure>
+  <div class="playpen-story"><div><small>Curiosity alone</small><p>Our first version rewarded all exploration. The robot kept hitting the playpen walls until whole sections came down.</p></div>
+  <div><small>When we added pain</small><p>We gave painful contact a cost. In our later runs, the robot stopped hitting the walls.</p></div>
+  <p class="playpen-takeaway">It takes contact to learn what hurts. The body needs to let the robot play rough while protecting itself, the room, and the people within reach.</p></div>
+</div></section>
+<section class="slide body-slide hardware-specs" data-id="body" data-name="Gen 0 hardware specifications" data-section="Hardware">
+<div class="intro"><p class="eyebrow">Gen 0 · proposed specifications</p><h2>A body built to play hard.</h2></div>
+<div class="spec-layout"><figure class="spec-drawing"><a href="assets/soft-humanoid.svg" target="_blank" rel="noopener" aria-label="Open full-size humanoid blueprint"><img src="assets/soft-humanoid.svg" alt="Front and side views of a padded humanoid and a detail of its three-digit hand."></a><figcaption>Front, side, and hand detail</figcaption></figure>
+<dl class="spec-sheet"><div><dt>Mass and gait</dt><dd>Approximately 10 kg. Gen 0 primarily crawls, keeping its center of mass low.</dd></div>
+<div><dt>Actuation</dt><dd>Low-power, compliant joints with limits on force, speed, and grip.</dd></div>
+<div><dt>Hands</dt><dd>Three digits per hand: two compliant fingers and an opposing thumb. Tactile sensing registers contact.</dd></div>
+<div><dt>Perception</dt><dd>Two eye cameras, microphones, and whole-body joint-position sensing.</dd></div>
+<div><dt>Contact surfaces</dt><dd>Rounded, replaceable padding over an impact-tolerant structure. Covered joints guard pinch points.</dd></div>
+<div><dt>Charging</dt><dd>A low charging stool that the robot learns to find and dock with.</dd></div></dl></div></section>
 <section class="slide " data-id="timeline" data-name="Timelines" data-section="Development plan">
 <div class="intro"><p class="eyebrow">Development plan</p><h2>Timelines</h2><p>Three milestones guide the proposed hardware and model development.</p></div><div class="chapter-cards horizon-cards"><article><small>Year 1</small><h3>A curious toddler</h3><p>Build the crawling platform and its world model. Show free exploration and a simple goal in an unfamiliar room.</p></article>
 <article><small>Year 2</small><h3>Living with humans</h3><p>Give the next body more dexterity. Train for multi-step manipulation and learn alongside people.</p></article>
@@ -180,12 +193,9 @@ if (new URLSearchParams(location.search).get('theme') === 'dark') {
 <section class="slide " data-id="ask" data-name="The Ask" data-section="Financing">
 <div class="intro"><p class="eyebrow">Financing</p><h2>The Ask</h2></div><div class="finance-layout"><div class="feature-number"><small>Proposed Series A</small><h3>$100M</h3><p>Build the first toddler-scale robot, train the world model that drives it, and put the two together on a play mat.</p></div><div><small>Proposed use of funds</small><dl class="budget-rows"><div><dt>$50M</dt><dd>Foundation world-model pretraining</dd></div><div><dt>$20M</dt><dd>Post-training, embodied RL, and deployment</dd></div><div><dt>$15M</dt><dd>Robot hardware, prototyping, and testing</dd></div><div><dt>$15M</dt><dd>Operations for 18 months, including $12M for staffing</dd></div></dl></div></div>
 </section>
-<section class="slide film-slide" data-id="film" data-name="Through the robot’s eyes" data-section="Robot recording">
-<div class="intro"><p class="eyebrow">Robot recording</p><h2>Through the robot’s eyes.</h2></div><figure class="film"><video controls muted playsinline loop preload="none" poster="assets/robot-wrist-poster.webp" aria-label="Time-lapse of the robot’s left and right wrist cameras exploring a tabletop"><source src="assets/robot-wrist-views.mp4" type="video/mp4"><source src="assets/robot-wrist-views.webm" type="video/webm"><a href="assets/robot-wrist-views.mp4">Play the wrist-camera recording</a></video><figcaption><span>Left wrist / right wrist</span><span>30 minutes in 60 seconds</span></figcaption></figure>
-</section>
 </main>
 <section id="gallery" aria-labelledby="gallery-title" hidden><div class="gallery-heading"><p class="eyebrow">Deck review</p><h1 id="gallery-title">Slide gallery</h1></div><div id="gallery-grid"></div></section>
-<footer class="bottom"><div class="deck-status"><a class="full-text" href="PSI-Curiosity.txt">Full text</a><a class="full-text outline-file" href="PSI-first-outline.txt">Text outline</a> <span class="slash">/</span> <span id="chapter">The learning problem</span></div><nav aria-label="Slide controls"><button class="step" id="prev" aria-label="Previous slide" title="Previous slide (left arrow)"><svg viewBox="0 0 20 20"><path d="m12 4-6 6 6 6"/></svg></button><span id="build-status" aria-live="polite" hidden></span><span id="count" aria-live="polite">01 / 20</span><button class="step" id="next" aria-label="Next slide" title="Next slide (right arrow)"><svg viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg></button></nav></footer>
+<footer class="bottom"><div class="deck-status"><a class="full-text" href="PSI-Curiosity.txt">Full text</a><a class="full-text outline-file" href="PSI-first-outline.txt">Text outline</a> <span class="slash">/</span> <span id="chapter">The learning problem</span></div><nav aria-label="Slide controls"><button class="step" id="prev" aria-label="Previous slide" title="Previous slide (left arrow)"><svg viewBox="0 0 20 20"><path d="m12 4-6 6 6 6"/></svg></button><span id="build-status" aria-live="polite" hidden></span><span id="count" aria-live="polite">01 / 21</span><button class="step" id="next" aria-label="Next slide" title="Next slide (right arrow)"><svg viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg></button></nav></footer>
 <dialog id="outline"><div class="dialog-head"><h2>Deck outline</h2><button id="close-outline" aria-label="Close outline">×</button></div><fieldset class="route-field"><legend>Story order</legend><div class="routes"><button data-route="thesis">Research first</button><button data-route="scene">Drawer first</button></div></fieldset><p id="route-summary"></p><ol id="outline-list"></ol></dialog>
 <script src="figures.js?v=play"></script><script src="deck.js?v=play"></script><script src="theme.js?v=play"></script>
 </body></html>

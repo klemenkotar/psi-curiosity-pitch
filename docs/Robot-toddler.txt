@@ -56,17 +56,45 @@ Close the lid.
 
 Put it inside a container. Can the robot discover that opening the lid brings the object within reach?
 
-05. A body built to play hard.
+05. Through the robot’s eyes.
 
-Front, side, and hand detail
+Left wrist / right wrist 30 minutes in 60 seconds
 
-Start low to the ground.: The proposed first body weighs about 10 kg and primarily crawls. Rounded padding and force-capped, compliant joints make falls more forgiving.
+Video: 30-minute tabletop session sped up to 60 seconds, showing both wrist-camera views. robot-wrist-views.mp4
 
-Feel what happened.: Joint sensing, touch in the hands, two eye cameras, and microphones give the robot feedback about contact and people.
+06. Curiosity took the playpen apart.
 
-Find the charging stool.: When its battery runs low, the robot should learn to find and dock at its own little stool.
+Curiosity alone
 
-06. A world model with curiosity.
+Our first version rewarded all exploration. The robot kept hitting the playpen walls until whole sections came down.
+
+When we added pain
+
+We gave painful contact a cost. In our later runs, the robot stopped hitting the walls.
+
+It takes contact to learn what hurts. The body needs to let the robot play rough while protecting itself, the room, and the people within reach.
+
+Video: external-camera crop of the early exploration runs. The 164-second source time-lapse plays in 14 seconds. assets/playpen-12x.mp4
+
+07. A body built to play hard.
+
+Gen 0 · proposed specifications
+
+Mass and gait: Approximately 10 kg. Gen 0 primarily crawls, keeping its center of mass low.
+
+Actuation: Low-power, compliant joints with limits on force, speed, and grip.
+
+Hands: Three digits per hand: two compliant fingers and an opposing thumb. Tactile sensing registers contact.
+
+Perception: Two eye cameras, microphones, and whole-body joint-position sensing.
+
+Contact surfaces: Rounded, replaceable padding over an impact-tolerant structure. Covered joints guard pinch points.
+
+Charging: A low charging stool that the robot learns to find and dock with.
+
+Blueprint: front and side views, with a detail of the three-digit hand.
+
+08. A world model with curiosity.
 
 One autoregressive model reads perception and action as a single stream. A prompt chooses what the model predicts next.
 
@@ -88,7 +116,7 @@ Move a limb.
 
 The same stream can produce a low-level motor command. The next camera frame and touch reading become its context.
 
-07. How a robot picks its next move.
+09. How a robot picks its next move.
 
 Suppose a gripper is holding a drawer open. A plain rail and a spring return look alike until the robot does something that tells them apart.
 
@@ -104,7 +132,7 @@ Update.
 
 Use the new observation to choose a grip that counters the spring.
 
-08. Timelines
+10. Timelines
 
 Three milestones guide the proposed hardware and model development.
 
@@ -126,7 +154,7 @@ Getting to work
 
 Develop an adult-scale platform that follows spoken goals and adapts on site. Target the first paid design-partner pilots.
 
-09. Start where the room keeps changing.
+11. Start where the room keeps changing.
 
 We want one adaptable platform that can learn a new setting through experience. The first design partners would put that claim to a practical test.
 
@@ -148,7 +176,7 @@ The home
 
 Bring the same approach to rooms, objects, and routines a robot may never have encountered before.
 
-10. The Team
+12. The Team
 
 Proposed leadership
 
@@ -166,7 +194,7 @@ Infrastructure and fleet tools: 2 infrastructure · 2 product and fleet
 
 Leadership and operations: 2 executive · 2 operations
 
-11. The Ask
+13. The Ask
 
 Proposed Series A
 
@@ -183,9 +211,3 @@ $20M: Post-training, embodied RL, and deployment
 $15M: Robot hardware, prototyping, and testing
 
 $15M: Operations for 18 months, including $12M for staffing
-
-12. Through the robot’s eyes.
-
-Left wrist / right wrist 30 minutes in 60 seconds
-
-Video: 30-minute tabletop session sped up to 60 seconds, showing both wrist-camera views. robot-wrist-views.mp4

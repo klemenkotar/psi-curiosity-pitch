@@ -1,0 +1,10 @@
+Playpen | Why a curious robot needs a forgiving body
+
+01. What does a robot choose to explore? Thirty minutes of tabletop exploration in 60 seconds, seen from both wrist cameras.
+02. What the playpen taught us. Early exploration rewarded every action and the robot repeatedly hit the walls, damaging the enclosure. After we added a pain signal, it stopped hitting the walls in later runs. This motivates a body that can play rough while protecting itself and others.
+03. Gen 0 hardware specifications. Proposed 10 kg crawling body, compliant force-capped joints, three digits per hand, two eye cameras, tactile and joint sensing, microphones, padded contact surfaces, and a charging stool.
+04. Three advantages of PSI. Any modality in or out, GPT-style prediction and uncertainty, and controls the model can extract from video.
+05. The first deliverable. Put a soft, crawling robot on a play mat. It nudges a toy, learns how the toy responds, and moves on when it stops being surprising.
+06. Timelines. Year 1 delivers curious exploration and simple goals. Year 2 targets multi-step manipulation alongside people. Year 3 targets paid pilots.
+07. The Team. The draft names Klemen Kotar and Dan Yamins and sketches 30 people across modeling, data, hardware, software, design, fleet tools, and operations.
+08. The Ask. Proposed $100M Series A to fund world-model training, embodied RL and deployment, the robot platform, and 18 months of operations.

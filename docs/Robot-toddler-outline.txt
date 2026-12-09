@@ -4,11 +4,12 @@ How to Raise Your Robot Toddler | Home first
 02. Why now? A world model can imagine what happens next. A compliant body lets the robot check its predictions through play.
 03. The first deliverable. Put a soft, crawling robot on a play mat. It nudges a toy, learns how the toy responds, and moves on when it stops being surprising.
 04. From play to purpose. Introduce a new object, give it “digital sugar,” then hide it behind a barrier and inside a container. Each change asks more of the same model.
-05. The hardware: a body built to play hard. A roughly 10 kg crawling design with compliant actuation, touch, two eye cameras, audio, and a charging stool it can learn to find.
-06. The software: a world model with curiosity. Pretrain one stream of perception and action on internet video. Prompt it to predict outcomes or produce limb commands.
-07. How a robot picks its next move. Imagine several actions, try one whose outcome resolves uncertainty, and feed the observation back into the model.
-08. Timelines. Year 1 delivers curious exploration and simple goals. Year 2 targets multi-step manipulation alongside people. Year 3 targets paid pilots.
-09. Go to market. Start where people, objects, and routines change: services and consumer-facing businesses. Care, assisted living, and homes are longer-term settings.
-10. The Team. The draft names Klemen Kotar and Dan Yamins and sketches 30 people across modeling, data, hardware, software, design, fleet tools, and operations.
-11. The Ask. Proposed $100M Series A to fund world-model training, embodied RL and deployment, the robot platform, and 18 months of operations.
-12. Through the robot's eyes. End on existing tabletop footage from the wrist cameras. The crawling play-mat demo is the development target.
+05. Through the robot’s eyes. Thirty minutes of tabletop exploration in 60 seconds, from the left and right wrist cameras.
+06. What the playpen taught us. Early exploration rewarded every action and the robot repeatedly hit the walls, damaging the enclosure. After we added a pain signal, it stopped hitting the walls in later runs. This motivates a body that can play rough while protecting itself and others.
+07. Gen 0 hardware specifications. Proposed 10 kg crawling body, compliant force-capped joints, three digits per hand, two eye cameras, tactile and joint sensing, microphones, padded contact surfaces, and a charging stool.
+08. The software: a world model with curiosity. Pretrain one stream of perception and action on internet video. Prompt it to predict outcomes or produce limb commands.
+09. How a robot picks its next move. Imagine several actions, try one whose outcome resolves uncertainty, and feed the observation back into the model.
+10. Timelines. Year 1 delivers curious exploration and simple goals. Year 2 targets multi-step manipulation alongside people. Year 3 targets paid pilots.
+11. Go to market. Start where people, objects, and routines change: services and consumer-facing businesses. Care, assisted living, and homes are longer-term settings.
+12. The Team. The draft names Klemen Kotar and Dan Yamins and sketches 30 people across modeling, data, hardware, software, design, fleet tools, and operations.
+13. The Ask. Proposed $100M Series A to fund world-model training, embodied RL and deployment, the robot platform, and 18 months of operations.

@@ -1,10 +1,14 @@
 # PSI Curiosity
 
-Two editable web presentations share this site. Each includes a numbered gallery and an agent-readable text edition.
+Three editable web presentations share this site. Each includes a numbered gallery and an agent-readable text edition.
 
-- [PSI first, 20 slides](https://klemenkotar.github.io/psi-curiosity-pitch/)
+- [PSI first, 21 slides](https://klemenkotar.github.io/psi-curiosity-pitch/)
 - [PSI first, numbered outline](https://klemenkotar.github.io/psi-curiosity-pitch/PSI-first-outline.txt)
 - [PSI first, full text](https://klemenkotar.github.io/psi-curiosity-pitch/PSI-Curiosity.txt)
-- [How to Raise Your Robot Toddler, 12 slides](https://klemenkotar.github.io/psi-curiosity-pitch/toddler.html)
+- [How to Raise Your Robot Toddler, 13 slides](https://klemenkotar.github.io/psi-curiosity-pitch/toddler.html)
 - [Robot toddler, numbered outline](https://klemenkotar.github.io/psi-curiosity-pitch/Robot-toddler-outline.txt)
 - [Robot toddler, full text](https://klemenkotar.github.io/psi-curiosity-pitch/Robot-toddler.txt)
+
+- [Playpen edition, 8 slides](https://klemenkotar.github.io/psi-curiosity-pitch/playpen.html)
+- [Playpen, numbered outline](https://klemenkotar.github.io/psi-curiosity-pitch/Playpen-outline.txt)
+- [Playpen, full text](https://klemenkotar.github.io/psi-curiosity-pitch/Playpen.txt)
