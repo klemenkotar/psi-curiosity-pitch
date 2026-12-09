@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f6f1"><meta name="description" content="A draft pitch on learning from reality, PSI curiosity, and a small, soft exploration humanoid.">
-<title>PSI · Learning from reality</title>
+<meta name="theme-color" content="#f7f6f1"><meta name="description" content="A 12-slide pitch on PSI, its three modeling advantages, and robots that learn from feedback.">
+<title>PSI · Learning what to try next</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23d74a20'/%3E%3Cpath d='M8 10v5q0 10 12 10t12-10v-5M20 7v26' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
 <script>
 if (new URLSearchParams(location.search).has('thumbnail')) document.documentElement.classList.add('thumbnail');
@@ -16,7 +16,7 @@ if (new URLSearchParams(location.search).get('theme') === 'dark') {
 <link rel="alternate" type="text/plain" href="PSI-Curiosity.txt" title="Full deck in plain text">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="review.css">
+<link rel="stylesheet" href="review.css?v=advantages">
 <noscript>
 <style>
   #deck { display: block; }
@@ -38,124 +38,91 @@ if (new URLSearchParams(location.search).get('theme') === 'dark') {
 <a class="outline-button gallery-link" id="gallery-link" href="#thesis/gallery"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h5v5H3zm9 0h5v5h-5zM3 12h5v5H3zm9 0h5v5h-5z"/></svg><span>Gallery</span></a>
 <button class="outline-button" id="open-outline" aria-label="Outline" title="Outline" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h2m3 0h9M3 10h2m3 0h9M3 15h2m3 0h9"/></svg><span>Outline</span></button></div></header>
 <main id="deck" aria-label="Pitch deck">
-<section class="slide story-split opening" data-id="cover" data-name="Two sets of tasks" data-section="The learning problem">
-<div class="story-copy"><p class="eyebrow">The learning problem</p><h1>Current AI models can be fit to <em>two sets of tasks.</em></h1>
- <dl class="term-list"><div><dt>Tasks with ample human demonstrations</dt><dd>When people have shown how to do something many times, a model can learn to imitate them.</dd></div>
- <div><dt>Tasks with strong verifiers</dt><dd>When an environment can reliably score an attempt, a model can practice and improve through reinforcement learning.</dd></div></dl></div>
- <figure class="set-plate">
- <svg role="img" aria-label="Two overlapping task sets with a colored area covering part of each" viewBox="0 0 620 410">
- <defs><clipPath id="union-two"><circle cx="220" cy="164" r="126"/><circle cx="391" cy="164" r="126"/></clipPath></defs>
- <g class="set-disc"><circle cx="220" cy="164" r="126"/><circle cx="391" cy="164" r="126"/></g>
- <g clip-path="url(#union-two)"><path class="coverage" d="M147 197c-5-37 49-70 96-70 49-1 62 22 92 20 39-3 62-40 106-21 31 14 41 57 10 82-26 21-67 7-98 16-32 9-62 38-108 31-54-7-94-23-98-58z"/></g>
-
- <g class="set-ring"><circle cx="220" cy="164" r="126"/><circle cx="391" cy="164" r="126"/></g>
- <g class="set-type"><text x="203" y="103">Human demos</text><text x="413" y="103">Verifiable tasks</text></g>
- </svg><figcaption><i class="swatch"></i>Illustrative coverage of current models</figcaption>
- </figure>
+<section class="slide cover" data-id="cover" data-name="Learning what to try next" data-section="Company thesis">
+  <div class="hero-text"><p class="eyebrow">Company thesis</p><h1>Learning what<br> to <em>try next.</em></h1>
+  <p class="cover-lede">We’re building PSI to learn from what it sees, choose an experiment, and use the outcome to decide what to do next.</p></div>
+  <figure class="hero-figure"><div class="hero-photo"><img src="assets/drawer.webp" alt="Illustration of a robot gripper reaching for the orange knob of a partly open metal drawer."></div>
+  <figcaption><span>A drawer the robot has never seen</span><span>Illustration</span></figcaption></figure>
 </section>
-<section class="slide story-split" data-id="reality" data-name="Reality is the verifier" data-section="The learning problem">
-<div class="story-copy"><p class="eyebrow">The third set</p><h2>For a third set of tasks, <em>reality is the verifier.</em></h2>
- <p>Did the cup slip? Did the person take its weight? The answer arrives when the interaction happens.</p>
- <p>A model can imagine a hundred handoffs while a person reaches for one cup. Reality moves at its own speed. Physical feedback quickly becomes the bottleneck.</p></div>
- <figure class="set-plate">
- <svg role="img" aria-label="Two overlapping task sets with a colored area covering part of each, plus a third reality-verified set overlapping both" viewBox="0 0 620 410">
- <defs><clipPath id="union-reality"><circle cx="220" cy="164" r="126"/><circle cx="391" cy="164" r="126"/></clipPath></defs>
- <g class="set-disc"><circle cx="220" cy="164" r="126"/><circle cx="391" cy="164" r="126"/></g>
- <g clip-path="url(#union-reality)"><path class="coverage" d="M147 197c-5-37 49-70 96-70 49-1 62 22 92 20 39-3 62-40 106-21 31 14 41 57 10 82-26 21-67 7-98 16-32 9-62 38-108 31-54-7-94-23-98-58z"/></g>
- <circle class="reality-disc" cx="310" cy="257" r="113"/>
- <text class="set-type reality-type" x="310" y="307">Reality</text>
- <g class="set-ring"><circle cx="220" cy="164" r="126"/><circle cx="391" cy="164" r="126"/></g>
- <g class="set-type"><text x="203" y="103">Human demos</text><text x="413" y="103">Verifiable tasks</text></g>
- </svg><figcaption><i class="swatch"></i>Illustrative coverage of current models<span><i class="swatch third"></i>Physical feedback</span></figcaption>
- </figure>
-</section>
-<section class="slide story-split" data-id="robotics" data-name="Robots in shared spaces" data-section="Robotics">
-<div class="story-copy"><p class="eyebrow">Robotics</p><h2>We want robots to share everyday life with people.</h2>
- <p>We believe robotics belongs in the third set. Simulation can teach the reach and grasp. It still misses details that decide whether a complicated task succeeds, especially when a person is involved.</p>
- <p>In a kitchen, someone might pause, change their grip, or pull away. A robot handing over a mug has to feel when the other person has taken its weight.</p></div>
- <figure class="handoff-figure"><img src="assets/handoff.webp" alt="Concept illustration of a person and a padded robot hand sharing a mug."><figcaption>A handoff in a shared kitchen · concept illustration</figcaption></figure>
-</section>
-<section class="slide " data-id="requirements" data-name="Two requirements for real-world exploration" data-section="Company thesis">
-<div class="intro"><p class="eyebrow">Company thesis</p><h2>Real-world exploration takes two things.</h2><p>Robots will need to try unfamiliar actions to learn how the world responds. Each attempt costs time, and someone may be standing within reach.</p></div>
- <div class="requirements"><article><small>The curiosity drive</small><h3>Choose an experiment worth doing.</h3><p>Use a world model to find an action whose outcome would change what the robot believes or does next.</p></article>
- <article><small>The physical body</small><h3>Make room for mistakes.</h3><p>Give the robot a light, padded body that can take a tumble, with gentle hands that limit what an exploratory reach can do to a person or an object.</p></article></div>
-</section>
-<section class="slide " data-id="exploration" data-name="How PSI chooses an experiment" data-section="Curiosity · PSI exploration">
-<div class="intro"><p class="eyebrow">The curiosity drive · PSI experiments</p><h2>How does PSI choose its next experiment?</h2><p>In our tabletop box simulation, PSI chooses among plausible arm motions before spending a trial. We can change what it is curious about by changing the prediction target.</p></div>
- <div class="triptych prompt-grid"><article><div class="prompt-pic" data-art="action"></div><small>Propose</small><h3>Sample 16 arm motions.</h3><p>Start from one observation and draw feasible candidate actions from the policy.</p></article>
- <article><div class="prompt-pic" data-art="flow"></div><small>Predict</small><h3>Find uncertain motion.</h3><p>For each action, predict future optical flow. Rank candidates by uncertainty in the most uncertain patches. A comparison uses future RGB instead.</p></article>
- <article><div class="prompt-pic" data-art="box"></div><small>Observe</small><h3>Try one second.</h3><p>Execute the selected motion and observe the box. Record contact afterward to evaluate what the robot explored.</p></article></div>
-<p class="under-note">On Rene, we also replayed recorded arm motions and compared PSI’s uncertainty before a move with how surprising the next camera frame actually was.</p>
-</section>
-<section class="slide" data-id="tokens" data-name="An any-to-any world model" data-section="Model">
-  <div class="intro"><p class="eyebrow">Curiosity · Model</p><h2>One vocabulary for a physical scene.</h2><p>PSI encodes each supported modality as discrete tokens. A prompt specifies which tokens are given, which to predict, and where in the scene they belong.</p></div>
-  <div class="vocabulary" aria-label="Examples of tokenized modalities">
-    <figure><div data-art="rgb"></div><figcaption>Image</figcaption></figure>
-    <figure><div data-art="flow"></div><figcaption>Optical flow</figcaption></figure>
-    <figure><div data-art="depth"></div><figcaption>Depth</figcaption></figure>
-    <figure><div data-art="mask"></div><figcaption>Segment</figcaption></figure>
-    <figure><div data-art="action"></div><figcaption>Action</figcaption></figure>
+<section class="slide" data-id="signals" data-name="Three ways to learn" data-section="Opportunity">
+  <div class="intro"><p class="eyebrow">Opportunity</p><h2>Who supplies the next lesson?</h2><p>Some tasks have abundant examples. Others have a reliable score. Some questions, including scientific ones, need feedback from nature. We get it by acting on the world directly or by querying a model trained on observations of it.</p></div>
+  <div class="triptych lesson-grid">
+  <article><div class="mini-art" data-art="imitate" aria-hidden="true"></div><h3>Imitate an expert</h3><p>When examples are abundant, predict the next word or copy the next action with cross-entropy training.</p><div class="example">Watch a person open a drawer.</div></article>
+  <article><div class="mini-art" data-art="verify" aria-hidden="true"></div><h3>Optimize a reward</h3><p>When success can be checked automatically, use reinforcement learning to find actions that score well.</p><div class="example">A simulator scores a completed grasp.</div></article>
+  <article class="accented"><div class="mini-art" data-art="explore" aria-hidden="true"></div><h3>Learn from nature</h3><p>Learn a world model from observations. Use its predictions to plan, then explore where those predictions are uncertain.</p><div class="example">Try the handle and watch what moves.</div></article>
   </div>
-  <div class="token-examples"><div><small>Predict the future</small><span>Frame + pull action <b>→</b> future frame</span></div><div><small>Infer an action</small><span>Frame + desired future <b>→</b> action</span></div></div>
-  <p class="under-note">A single motion patch over the knob can condition a prediction while the model fills in the rest of the frame.</p>
+</section>
+<section class="slide" data-id="advantages" data-name="Three advantages of PSI" data-section="Modeling framework">
+ <div class="intro"><p class="eyebrow">Modeling framework</p><h2>Three advantages of PSI.</h2><p>PSI is the modeling framework we use to implement drives like curiosity and empowerment.</p></div>
+ <div class="advantage-grid">
+ <article><small>01</small><h3>Any modality in, any modality out.</h3><p>Change which tokens you give and which you ask the model to predict.</p></article>
+ <article><small>02</small><h3>It fits the GPT recipe.</h3><p>Next-token prediction gives us a loss we can track as we scale and uncertainty we can read at every step.</p></article>
+ <article><small>03</small><h3>It extracts its own intermediates.</h3><p>Read motion, depth, or a mask out of video. Feed it back in to steer a prediction.</p></article></div>
+</section>
+<section class="slide" data-id="tokens" data-name="Any modality in, any modality out" data-section="Advantage 1">
+ <div class="intro"><p class="eyebrow">Advantage 1</p><h2>Any modality in, any modality out.</h2><p>Images, optical flow, depth, segments, and actions occupy the training sequence directly. These modalities account for a substantial share of the tokens. Each uses the full shared transformer for input and prediction. The prompt picks its role.</p></div>
+ <div class="triptych prompt-grid">
+ <article><div class="prompt-pic" data-art="predict"></div><small>Simulator</small><h3>What if I pull?</h3><p>Frame + action → next frame</p></article>
+ <article><div class="prompt-pic" data-art="act"></div><small>Policy</small><h3>How do I open it?</h3><p>Frame + goal → next action</p></article>
+ <article><div class="prompt-pic" data-art="progress"></div><small>Progress</small><h3>How close am I?</h3><p>Recent frames + goal → time remaining</p></article>
+ </div><p class="closing-line">Every token is discrete, so every prediction is a distribution we can inspect.</p>
+</section>
+<section class="slide scaling-slide" data-id="evidence" data-name="Next-token prediction, scaling, and uncertainty" data-section="Advantage 2">
+ <div class="intro"><p class="eyebrow">Advantage 2</p><h2>It fits the GPT recipe.</h2><p>Train on discrete next tokens. At every step, token probabilities give the likelihood of each outcome. Their entropy measures how uncertain the model is about the future.</p></div>
+ <p class="pointer-line">With pointer tokens, every task uses one autoregressive sequence and the same full causal mask.</p>
+ <div class="plot-grid real-axes"><figure><figcaption><small>Measured · 8B</small><h3>IntPhys2</h3><span>Pair accuracy (%)</span></figcaption><div data-metric="physics"></div></figure>
+<figure><figcaption><small>Mockup</small><h3>Flow extraction</h3><span>Endpoint error (px)</span></figcaption><div data-metric="flow"></div></figure>
+<figure><figcaption><small>Mockup</small><h3>Depth prediction</h3><span>Absolute relative error</span></figcaption><div data-metric="depth"></div></figure>
+<figure><figcaption><small>Mockup</small><h3>Segmentation</h3><span>Mean IoU</span></figcaption><div data-metric="segment"></div></figure></div>
+ <p class="plot-caption"><b>CE loss decreases to the right.</b> Dots are five measured 8B training snapshots. Dashed curves are figure mockups awaiting checkpoint values.</p>
+ <p class="scale-result">Lower RGB loss tracks higher IntPhys2 accuracy across these snapshots. With depth, the 32B model reaches 83.9% pair accuracy.</p>
+</section>
+<section class="slide" data-id="controls" data-name="Extracting and reusing intermediates" data-section="Advantage 3">
+ <div class="intro"><p class="eyebrow">Advantage 3</p><h2>Extract a control, then feed it back in.</h2><p>Robot action logs are rich but cover few places. Video covers many more and usually comes unlabeled. Many pipelines add labels with external extractors. PSI can predict flow, depth, and segments itself, then check whether editing one steers the next frame.</p></div>
+ <div class="triptych control-grid compact-controls">
+ <article><div class="control-pic" data-art="local-flow"></div><h3>Motion patch</h3><p>Lengthen the knob’s flow vector to request more travel.</p></article>
+ <article><div class="control-pic" data-art="local-mask"></div><h3>Object mask</h3><p>Select the drawer face to specify which part moves.</p></article>
+ <article><div class="control-pic" data-art="local-depth"></div><h3>Depth patch</h3><p>Bring the face closer in depth to change its predicted position.</p></article></div>
+ <p class="evidence-line"><b>Same 8B checkpoint.</b> On IntPhys2, pair accuracy rises from 72.6% with RGB alone to 74.3% when PSI also predicts depth.</p>
+ <p class="under-note">The loop we want to test: lower loss → better intermediates → better control → better examples for the next model.</p>
+</section>
+<section class="slide" data-id="refinery" data-name="Beyond flow and depth" data-section="Advantage 3 · continued">
+ <div class="intro"><p class="eyebrow">Advantage 3 · continued</p><h2>What comes after flow and depth?</h2><p>A good intermediate turns a recurring change in video into something a prompt can control.</p></div>
+ <div class="discovery">
+ <div class="rail-study"><div class="program-visual" data-art="rail"></div><div><small>Candidate program</small><code>slide(part, axis, distance)</code><p>Fit the rail axis from clips. Change the distance on a new drawer and check that only the drawer face moves.</p></div></div>
+ <div class="concept-types"><article><h3>Easy to see, hard to extract</h3><p>Which part is binding when a drawer sticks? A person can point to it without a ready-made extractor.</p></article>
+ <article><h3>Recognizable, hard to define</h3><p>The hesitation before someone lets go of a cup.</p></article>
+ <article><h3>Useful before we can name it</h3><p>A learned feature qualifies if editing it improves prediction or gives finer control, even when people never use it consciously.</p></article></div></div>
 </section>
 <section class="slide" data-id="recipe" data-name="Pretraining and self-play" data-section="Training">
-  <div class="intro"><p class="eyebrow">Curiosity · Training</p><h2>From internet video to self-play.</h2><p>The LLM recipe starts by predicting observed tokens, then improves behavior with reinforcement learning. PSI applies that sequence to perception and action.</p></div>
+  <div class="intro"><p class="eyebrow">Training</p><h2>From internet video to self-play.</h2><p>The LLM recipe starts by predicting observed tokens, then improves behavior with reinforcement learning. PSI applies that sequence to perception and action.</p></div>
   <div class="recipe"><article><small>Pretraining · cross-entropy</small><h3>Learn what usually happens.</h3><p>Predict missing or future tokens across large-scale internet observations. When demonstrations include actions, train on those actions by behavior cloning.</p><div class="recipe-diagram"><span>Observed tokens</span><b>→</b><span>Next token</span></div></article>
   <article><small>Proposed next stage · RL</small><h3>Generate the next challenge.</h3><p>In self-play, one prompt proposes a reachable goal and another tries to reach it. Compare the observed outcome with the goal and reinforce successful behavior.</p><div class="recipe-diagram"><span>Propose</span><b>→</b><span>Attempt</span><b>→</b><span>Score</span><b>↺</b></div></article></div>
 </section>
-<section class="slide" data-id="prompts" data-name="One drawer, three prompts" data-section="Prompt interface">
-  <div class="intro"><p class="eyebrow">Curiosity · Prompt interface</p><h2>One drawer, three prompts.</h2><p>Keep the checkpoint and scene fixed. Changing the conditioning and requested output turns prediction into action selection or progress tracking.</p></div>
-  <div class="triptych prompt-grid">
-  <article><div class="prompt-pic" data-art="predict"></div><small>World model</small><h3>“What if I pull?”</h3><p>Give the current frame and a pull action. Request future frames showing how the drawer might move.</p></article>
-  <article><div class="prompt-pic" data-art="act"></div><small>Policy</small><h3>“How do I open it?”</h3><p>Give the current frame and an image of the open drawer. Request the next gripper action.</p></article>
-  <article><div class="prompt-pic" data-art="progress"></div><small>Progress</small><h3>“How close am I?”</h3><p>Give the recent frames and the same goal. Request the estimated time remaining to reach it.</p></article></div>
-</section>
-<section class="slide" data-id="controls" data-name="Local controls over the future" data-section="Data refinery">
-  <div class="intro"><p class="eyebrow">Curiosity · Data refinery</p><h2>What makes a concept useful?</h2><p>A useful concept gives us control over a prediction. Keep the scene fixed, edit a small part of the prompt, and see whether the predicted change follows the edit.</p></div>
-  <div class="triptych control-grid">
-  <article><div class="control-pic" data-art="local-flow"></div><h3>A motion patch</h3><p>Put an outward flow vector on the knob. Lengthen it to ask for a future in which the drawer travels farther.</p></article>
-  <article><div class="control-pic" data-art="local-mask"></div><h3>An object mask</h3><p>Apply the same motion cue to the drawer front or to the housing. The mask selects which part should move.</p></article>
-  <article><div class="control-pic" data-art="local-depth"></div><h3>A depth patch</h3><p>Set the target depth of the drawer face closer to the camera. Ask PSI to complete a frame consistent with that geometry.</p></article></div>
-</section>
-<section class="slide" data-id="refinery" data-name="From pixels to a reusable program" data-section="Data refinery">
-  <div class="intro"><p class="eyebrow">Curiosity · Data refinery</p><h2>Can PSI discover the next control?</h2><p>Prompt PSI to extract motion and masks from noisy clips. Use them to separate object motion from camera shake, then look for a short program that controls a recurring change.</p></div>
-  <div class="program-panel"><div class="program-visual" data-art="rail"></div><div class="program-flow"><small>Candidate concept</small><h3>Slide along a rail.</h3><code>slide(part, axis, distance)</code><ol><li>Track the face relative to the housing across clips.</li><li>Fit one axis and a variable travel distance.</li><li>On another drawer, edit the distance. Keep the concept if the drawer travels as requested and the housing stays still.</li></ol></div></div>
-</section>
-<section class="slide" data-id="evidence" data-name="Cross-entropy and four capabilities" data-section="Evidence plan">
-  <div class="intro"><p class="eyebrow">Curiosity · Evidence plan</p><h2>When prediction loss falls, what improves?</h2><p>Place the same checkpoints on four plots, using RGB next-token cross-entropy (CE) on a fixed set of clips as the shared horizontal axis.</p></div>
-  <div class="plot-grid">
-  <figure><figcaption><h3>IntPhys2</h3><span>Plausibility pair accuracy ↑</span></figcaption><div data-plot="up"></div></figure>
-  <figure><figcaption><h3>Flow extraction</h3><span>Endpoint error ↓</span></figcaption><div data-plot="down"></div></figure>
-  <figure><figcaption><h3>Depth prediction</h3><span>Absolute relative error ↓</span></figcaption><div data-plot="down"></div></figure>
-  <figure><figcaption><h3>Segmentation</h3><span>Mean intersection over union ↑</span></figcaption><div data-plot="up"></div></figure></div>
-  <p class="mock-note"><i></i>Figure mockup. Dashed lines illustrate the hypothesis. Measured checkpoints and values will replace them.</p>
-</section>
-<section class="slide" data-id="curiosity" data-name="Choosing an informative action" data-section="Curiosity">
-  <div class="intro"><p class="eyebrow">Curiosity · Choosing an action</p><h2>Which action would teach us the most?</h2><p>Sample plausible actions from the policy. For each one, predict a distribution of futures. High outcome entropy can flag a question worth testing.</p></div>
-  <div class="experiment"><div class="branches" aria-label="Two candidate actions and their possible futures"><div class="branch"><span>Hold the drawer</span><b>→</b><div><i>Stays open</i></div></div><div class="branch informative"><span>Release briefly</span><b>→</b><div><i>Stays open</i><i>Springs back</i></div></div></div><div class="experiment-copy"><small>Illustrative decision</small><h3>Release distinguishes two mechanisms.</h3><p>Both a plain rail and a spring return can look stable while held. A brief release reveals which mechanism fits this drawer.</p><p class="fine">Prioritize uncertainty an observation can resolve. Random flicker can also have high entropy.</p></div></div>
+<section class="slide drive-slide" data-id="curiosity" data-name="Curiosity and empowerment" data-section="Curiosity">
+ <div class="intro"><p class="eyebrow">Curiosity</p><h2>Two drives, one world model.</h2><p>PSI can score how uncertain each candidate future is, so curiosity becomes a prompt.</p></div>
+ <div class="drive-pair"><article><small>Curiosity</small><h3>“Find where the future is uncertain.”</h3></article><article><small>Empowerment</small><h3>“Find the actions that give me the most reliable control over what happens next.”</h3></article></div>
+ <div class="release-case"><div><b>Hold the drawer</b><span>It stays open.</span></div><div><b>Release briefly</b><span>It stays open or springs back.</span></div><p>A brief release tells a plain rail from a spring return. Random flicker also has high entropy, so favor uncertainty an action can resolve.</p></div>
+ <p class="evidence-line"><b>IntPhys2, zero-shot pair accuracy from video.</b> PSI 0.5 8B scores 72.6% using RGB-token entropy. The published V-JEPA 2-H baseline is 57.51%. <a href="https://arxiv.org/html/2506.09849v1#S4.T2" target="_blank" rel="noopener">Benchmark table</a></p>
 </section>
 <section class="slide" data-id="adapt" data-name="Meeting an unfamiliar drawer" data-section="Adaptation">
-  <div class="intro"><p class="eyebrow">Curiosity · Adaptation · proposed deployment</p><h2>The drawer springs back. Now what?</h2><p>A robot expecting a plain rail lets go. The drawer starts to close. That single observation changes the plan for the very next action.</p></div>
+  <div class="intro"><p class="eyebrow">Adaptation · proposed deployment</p><h2>The drawer springs back. Now what?</h2><p>A robot expecting a plain rail lets go. The drawer starts to close. That single observation changes the plan for the very next action.</p></div>
   <div class="triptych adapt-grid">
   <article><div class="adapt-pic" data-art="holding"></div><small>Before the probe</small><h3>Two futures fit.</h3><p>With the handle held still, both an ordinary rail and a spring-loaded rail explain the video.</p></article>
   <article><div class="adapt-pic" data-art="returning"></div><small>New observation</small><h3>The drawer retracts.</h3><p>Append the release action and the observed motion to the model’s context.</p></article>
   <article><div class="adapt-pic" data-art="replan"></div><small>Revised action</small><h3>Keep a grip.</h3><p>To keep the drawer open for inspection, maintain the grasp and counter the spring.</p></article></div>
   <p class="under-note">The goal is real-time adaptation through the model’s context. The recorded trial can also become training data for a later model update.</p>
 </section>
-<section class="slide " data-id="company" data-name="A pilot at a shared table" data-section="Proposed pilot">
-<div class="closing"><div><p class="eyebrow">Proposed pilot</p><h2>From a drawer to a shared table.</h2><p class="closing-lede">A useful curiosity drive should reduce the number of physical trials a robot needs in a new setting.</p></div><div class="closing-card"><small>First test</small><h3>Measure the cost of adaptation.</h3><p>Present an unfamiliar drawer. Compare PSI with a behavior-cloned policy on the same robot. Count trials and extra demonstrations needed to reach the same success rate.</p><hr><small>Then add a person</small><p>After contact testing, try a supervised handoff. Vary when the receiver takes the load. Measure whether the robot waits, releases cleanly, and adapts on the next attempt.</p></div></div>
+<section class="slide story-split" data-id="people" data-name="Robots shaped by people" data-section="Built around people">
+ <div class="story-copy"><p class="eyebrow">Built around people</p><h2>Robots shaped by the people around them.</h2><p>People follow unspoken rules about how to move, react, and take turns. In a handoff, the receiver’s grip tells you when to let go.</p><p>A robot can learn from that reaction the way it learns from a drawer springing back. We want robots woven into daily life. That takes them beyond the data center and into kitchens, workshops, and other shared spaces.</p></div>
+ <figure class="handoff-figure"><img src="assets/handoff.webp" alt="Concept illustration of a person and a padded robot hand sharing the weight of a mug."><figcaption>A handoff in a shared kitchen · concept illustration</figcaption></figure>
 </section>
-<section class="slide body-slide" data-id="body" data-name="A small, soft exploration body" data-section="Body concept">
-<div class="intro"><p class="eyebrow">The physical body · concept blueprint</p><h2>A small humanoid built to take a tumble.</h2></div>
- <div class="blueprint-layout"><figure><a href="assets/soft-humanoid.svg" target="_blank" rel="noopener" aria-label="Open the full-size humanoid blueprint"><img src="assets/soft-humanoid.svg" alt="Front and side blueprint views of a small padded humanoid, with an enlarged three-finger hand."></a><figcaption>Proposed form · front, profile, and hand detail · open drawing to enlarge</figcaption></figure>
- <div class="body-spec"><p>A ToddlerBot-like scale gives us a starting point for a lightweight robot that can explore in spaces built for people.</p><dl class="term-list"><div><dt>Soft where it makes contact</dt><dd>Rounded, replaceable padding over the head, torso, and limbs cushions bumps and protects the body in a fall.</dd></div>
- <div><dt>Three digits on each hand</dt><dd>Two compliant fingers and an opposing thumb spread the grip across a fragile object.</dd></div>
- <div><dt>Low mass and limited force</dt><dd>Keep moving limbs light and cap speed and grip force. Test falls, pinch points, and contact forces before trials with people.</dd></div></dl></div></div>
+<section class="slide" data-id="company" data-name="A first product for robotics teams" data-section="Company hypothesis">
+  <div class="closing"><div><p class="eyebrow">Company hypothesis</p><h2>A world model for robotics teams.</h2><p class="closing-lede">Start with teams deploying the same robot across workcells where fixtures, friction, and object behavior change. As robots move into shared spaces, they will also have to adapt to the people beside them.</p></div><div class="closing-card"><small>Proposed first product</small><h3>Adaptation from a few trials.</h3><p>A team supplies video and action logs. PSI proposes a probe, forecasts its outcomes, and revises the next action from the robot’s observation.</p><hr><small>First pilot</small><p>On unfamiliar drawers, count the trials and extra demonstrations needed to reach a fixed success rate. Compare with a behavior-cloned policy on the same robot and hardware budget.</p></div></div>
 </section>
 </main>
 <section id="gallery" aria-labelledby="gallery-title" hidden><div class="gallery-heading"><p class="eyebrow">Deck review</p><h1 id="gallery-title">Slide gallery</h1></div><div id="gallery-grid"></div></section>
-<footer class="bottom"><div class="deck-status"><a class="full-text" href="PSI-Curiosity.txt">Full text</a><span class="status-mark"></span>Draft pitch <span class="slash">/</span> <span id="chapter">The learning problem</span></div><nav aria-label="Slide controls"><button class="step" id="prev" aria-label="Previous slide" title="Previous slide (left arrow)"><svg viewBox="0 0 20 20"><path d="m12 4-6 6 6 6"/></svg></button><span id="count" aria-live="polite">01 / 15</span><button class="step" id="next" aria-label="Next slide" title="Next slide (right arrow)"><svg viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg></button></nav></footer>
-<dialog id="outline"><div class="dialog-head"><h2>Deck outline</h2><button id="close-outline" aria-label="Close outline">×</button></div><fieldset class="route-field"><legend>Story order</legend><div class="routes"><button data-route="thesis">Research first</button><button data-route="scene">Drawer first</button></div></fieldset><p id="route-summary"></p><ol id="outline-list"></ol></dialog>
-<script src="figures.js?v=gallery"></script><script src="deck.js?v=gallery"></script><script src="theme.js?v=gallery"></script>
+<footer class="bottom"><div class="deck-status"><a class="full-text" href="PSI-Curiosity.txt">Full text</a><span class="status-mark"></span>Draft pitch <span class="slash">/</span> <span id="chapter">Company thesis</span></div><nav aria-label="Slide controls"><button class="step" id="prev" aria-label="Previous slide" title="Previous slide (left arrow)"><svg viewBox="0 0 20 20"><path d="m12 4-6 6 6 6"/></svg></button><span id="count" aria-live="polite">01 / 12</span><button class="step" id="next" aria-label="Next slide" title="Next slide (right arrow)"><svg viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg></button></nav></footer>
+<dialog id="outline"><div class="dialog-head"><h2>Deck outline</h2><button id="close-outline" aria-label="Close outline">×</button></div><fieldset class="route-field"><legend>Story order</legend><div class="routes"><button data-route="thesis">Thesis first</button><button data-route="scene">Scene first</button></div></fieldset><p id="route-summary"></p><ol id="outline-list"></ol></dialog>
+<script src="figures.js?v=advantages"></script><script src="deck.js?v=advantages"></script><script src="theme.js?v=advantages"></script>
 </body></html>

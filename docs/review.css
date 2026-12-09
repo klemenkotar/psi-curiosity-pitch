@@ -83,3 +83,52 @@
  .topbar .brand i,.topbar .brand span { display:none; }
 }
 @media print { #gallery { display:none!important; } .story-split { display:grid; } }
+
+/* The three PSI advantages */
+.advantage-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(12px,1.6vw,24px); }
+.advantage-grid article { padding:clamp(20px,2.6vw,42px); background:var(--soft); border-top:2px solid var(--sage); }
+.advantage-grid small,.drive-pair small,.rail-study small,.real-axes small { display:block; color:var(--orange); }
+.advantage-grid h3 { font-size:clamp(27px,2.5vw,44px); line-height:1.1; margin:24px 0 13px; }
+.advantage-grid p,.drive-pair p,.concept-types p,.rail-study p { font-size:clamp(16px,1.25vw,21px); line-height:1.45; }
+.closing-line,.evidence-line { border-left:2px solid var(--hot); padding-left:14px; margin:19px 0 0; font-size:clamp(16px,1.25vw,21px); }
+.evidence-line b { color:var(--ink); font-weight:600; }
+.evidence-line a { color:inherit; text-underline-offset:2px; font-size:.87em; }
+.pointer-line,.plot-caption { color:var(--muted); font-size:clamp(14px,1.1vw,18px); }
+.scaling-slide .intro { margin-bottom:7px; }
+.pointer-line { margin:0 0 20px; }
+.real-axes small { font-size:12px; margin-bottom:8px; }
+.real-axes figure:first-child { border-color:var(--orange); }
+.real-axes .axis-tick,.real-axes .axis-title { font:13px DM,Arial,sans-serif; fill:var(--muted); }
+.real-axes .axis-title { fill:var(--ink); }
+.plot-caption { margin-top:13px; }
+.scale-result { margin-top:8px; color:var(--ink); font-size:clamp(16px,1.22vw,20px); }
+.compact-controls .control-pic { max-height:155px; }
+.discovery { display:grid; grid-template-columns:1fr 1fr; gap:clamp(20px,3.4vw,60px); align-items:center; }
+.rail-study { background:var(--soft); }
+.rail-study .program-visual { min-height:0; height:clamp(110px,18vh,190px); }
+.rail-study > div:last-child { padding:15px 24px 18px; }
+.rail-study code { display:block; margin:4px 0 9px; color:var(--ink); font-size:clamp(16px,1.35vw,22px); }
+.concept-types article { border-top:1px solid var(--line); padding:13px 0; }
+.concept-types h3 { font-size:clamp(21px,1.85vw,30px); margin-bottom:5px; }
+.drive-pair { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+.drive-pair article { background:var(--soft); border-top:2px solid var(--sage); padding:clamp(16px,1.8vw,30px); }
+.drive-pair article:first-child { border-top-color:var(--orange); }
+.drive-pair h3 { margin-top:9px; font-size:clamp(23px,1.9vw,35px); line-height:1.15; }
+.release-case { display:grid; grid-template-columns:.85fr 1fr 2.2fr; align-items:center; gap:18px; margin-top:21px; }
+.release-case b,.release-case span { display:block; }
+.release-case b { font-size:clamp(16px,1.28vw,21px); }
+.release-case span,.release-case p { color:var(--muted); font-size:clamp(15px,1.16vw,19px); }
+@media (max-width:800px) {
+ .advantage-grid article { padding:16px; }
+ .advantage-grid h3 { font-size:25px; }
+ .real-axes figcaption span { min-height:0; }
+}
+@media (max-width:590px) {
+ .advantage-grid,.discovery,.drive-pair { grid-template-columns:1fr; }
+ .advantage-grid h3 { margin:6px 0; }
+ .rail-study > div:last-child { padding:15px; }
+ .release-case { grid-template-columns:1fr 1fr; gap:10px; }
+ .release-case p { grid-column:1/-1; }
+ .release-case,.closing-line,.evidence-line { margin-top:14px; }
+ .real-axes .axis-tick,.real-axes .axis-title { font-size:16px; }
+}

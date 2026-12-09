@@ -79,10 +79,41 @@
     const name=node.dataset.art;
     node.innerHTML=images[name]?images[name]():lesson(name);
   });
-  document.querySelectorAll('[data-plot]').forEach(node=>{
-    const up=node.dataset.plot==='up';
-    const bg=[32,62,92].map(y=>line(11,y,220,y,'var(--plot-grid, #c9cec2)','stroke-width=".8"')).join('');
-    const trend=up?'M24 94C67 85 110 64 150 52S189 36 211 28':'M24 28C67 42 102 61 146 75S189 88 211 94';
-    node.innerHTML=wrap(bg+path('M11 13v95h210',quiet,'none',1.3)+path(trend,orange,'none',2.5,'stroke-dasharray="5 6"'),'Hypothetical trend, schematic only','0 0 230 119')+'<div class="xlabels"><span>Higher CE</span><span>Lower CE</span></div>';
+  // Fixed-set RGB CE and IntPhys2 pair accuracy for the five 8B training snapshots.
+  // Mock panels share the decreasing CE direction and carry no checkpoint observations.
+  const snapshots = [
+    {name:'4k context, 700k steps', ce:5.3064464, accuracy:63.5714},
+    {name:'32k context, 750k steps', ce:5.1412109, accuracy:72.1429},
+    {name:'128k context, 752k steps', ce:5.1558876, accuracy:67.1429},
+    {name:'128k context, 754.5k steps', ce:5.1560215, accuracy:66.4286},
+    {name:'v5, 1.3M steps', ce:5.3083623, accuracy:63.3333}
+  ];
+  const scales = {
+    physics: {ticks:[55,65,75], label:'IntPhys2 measured pair accuracy, percent'},
+    flow: {ticks:[0,2,4,6], label:'Flow endpoint error in pixels, schematic', falling:true},
+    depth: {ticks:[0,0.1,0.2,0.3], label:'Absolute relative depth error, schematic', falling:true},
+    segment: {ticks:[0,0.5,1], label:'Segmentation mean intersection over union, schematic', falling:false}
+  };
+  function scalingPlot(metric) {
+    const spec = scales[metric], ticks = spec.ticks;
+    const left = 39, right = 232, top = 16, bottom = 108;
+    const y = value => bottom - (value - ticks[0]) / (ticks.at(-1) - ticks[0]) * (bottom - top);
+    const x = ce => left + (5.34 - ce) / (5.34 - 5.11) * (right - left);
+    const gridLines = ticks.map(value => line(left,y(value),right,y(value),'var(--plot-grid,#c8cfc2)','stroke-width=".85"')
+      + `<text class="axis-tick" x="${left-6}" y="${y(value)+4}" text-anchor="end">${value}</text>`).join('');
+    const axes = path(`M${left} ${top}V${bottom}H${right}`,quiet,'none',1.4);
+    let marks;
+    if (metric === 'physics') {
+      marks = snapshots.map(sample =>
+        `<circle cx="${x(sample.ce)}" cy="${y(sample.accuracy)}" r="3.2" fill="${orange}" stroke="var(--soft)" stroke-width="0.9"><title>8B, ${sample.name}: CE ${sample.ce.toFixed(4)}, pair accuracy ${sample.accuracy.toFixed(2)}%</title></circle>`
+      ).join('');
+    } else {
+      const trend = spec.falling ? 'M50 27C112 46 171 78 224 89' : 'M50 89C108 78 164 42 224 27';
+      marks = path(trend,orange,'none',2.2,'stroke-dasharray="5 5"');
+    }
+    return wrap(gridLines+axes+marks+'<text class="axis-title" x="138" y="132" text-anchor="middle">CE loss</text>', spec.label+'; CE decreases from left to right.', '0 0 246 142');
+  }
+  document.querySelectorAll('[data-metric]').forEach(node => {
+    node.innerHTML = scalingPlot(node.dataset.metric);
   });
 })();
