@@ -41,6 +41,13 @@
   }
   const baseGrid=grid(20,12,220,120,12);
   const images={
+    box:()=>wrap(
+      path('M64 49l80-17 52 18-82 20z',ink,'var(--metal-top, #d9ddcf)',1.5)
+      +path('M64 49l50 21v42L64 91z',ink,'var(--metal-side, #acb4a5)',1.5)
+      +path('M114 70l82-20v42l-82 20z',ink,'var(--drawer-front, #d1d6c8)',1.5)
+      +path('M65 56l49 21 81-21',ink,'none',1.3)
+      +gripper(94,44)+arrow(42,75,22,-6),
+      'An arm approaching the edge of a closed tabletop box'),
     rgb:()=>wrap(drawer(25),'Schematic image of the open drawer'),
     flow:()=>{let v=baseGrid;for(let x=49;x<213;x+=25)for(let y=34;y<120;y+=22){const moving=x>85&&x<185&&y>58;v+=arrow(x,y,moving?14:3,moving?6:1,moving?orange:quiet,moving?2:1.4)}return wrap(v,'Sparse vectors showing the drawer moving outward')},
     depth:()=>wrap(drawer(25,'depth'),'Relative-depth rendering with the front face nearest'),

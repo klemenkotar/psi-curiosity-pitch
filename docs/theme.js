@@ -7,7 +7,6 @@
   themeLink.querySelector('.theme-label').textContent = label;
   themeLink.title = 'Switch to ' + label.toLowerCase();
   themeLink.setAttribute('aria-label', themeLink.title);
-  if (isDark) document.querySelector('.hero-photo img').src = 'assets/drawer-dark.webp';
 
   function updateThemeLink() {
     const url = new URL(window.location.href);

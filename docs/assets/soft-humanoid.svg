@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="470" viewBox="0 0 820 470" role="img" aria-labelledby="title desc">
+<title id="title">Soft exploration humanoid, concept blueprint</title>
+<desc id="desc">Front and side views of a small humanoid with broad padded feet, rounded padded limbs, and a three-finger hand detail showing two fingers and an opposing thumb.</desc>
+<defs>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#809aaa" stroke-opacity=".16" stroke-width=".7"/></pattern>
+  <pattern id="major" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#grid)"/><path d="M100 0H0V100" fill="none" stroke="#91abb8" stroke-opacity=".18"/></pattern>
+  <linearGradient id="pad" x2=".85" y2="1"><stop stop-color="#7395a2"/><stop offset=".46" stop-color="#446777"/><stop offset="1" stop-color="#304e5f"/></linearGradient>
+  <g id="digits" fill="url(#pad)" stroke="#e0ece8" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M-8-4Q-14-3-13 7l4 11q3 6 6 3 2-2 0-6l-2-8 5 1 3 15q1 5 5 4 3-1 2-6l-2-15 4-2 4 11q2 6 6 4 3-2 1-6l-4-13q-2-7-9-9z"/>
+  </g>
+  <g id="arm">
+    <circle cx="0" cy="0" r="13" fill="#344d59"/>
+    <path d="M-12 0q10-11 22-2 7 4 8 15l6 27q2 11-9 14-13 4-16-6l-13-32Q-16 6-12 0Z" fill="url(#pad)"/>
+    <circle cx="13" cy="53" r="9" fill="#344d59"/>
+    <path d="M4 53q8-7 17-1 5 4 5 11l3 25q1 9-9 11-11 3-13-7L0 66q-2-8 4-13Z" fill="url(#pad)"/>
+    <path d="m2 62 21-5M6 88l19-4" fill="none" stroke="#a6c0c2" stroke-width=".9" stroke-dasharray="3 3"/>
+    <use href="#digits" transform="translate(17 104) scale(.76)"/>
+  </g>
+  <g id="leg">
+    <path d="M-18 0q16-6 33 0l-1 31q0 11-13 13-13-1-15-12z" fill="url(#pad)"/>
+    <ellipse cy="45" rx="12" ry="9" fill="#324c58"/>
+    <path d="M-15 47q13-8 28-1l-1 29q0 10-13 13-12-2-13-11z" fill="url(#pad)"/>
+    <path d="M-14 86q10-3 25 0l8 8q4 8-5 10h-33q-5-1-4-6z" fill="url(#pad)"/>
+    <path d="M-18 98h34M-13 54l23-2" fill="none" stroke="#b0c9c7" stroke-width=".9"/>
+  </g>
+</defs>
+<rect width="820" height="470" fill="#193442"/><rect width="820" height="470" fill="url(#major)"/>
+<g stroke="#8da6b1" fill="none" stroke-width="1">
+  <path d="M19 29v-10h10m762 0h10v10M19 441v10h10m762 0h10v-10"/>
+  <path d="M48 375h482M191 68v316M409 68v316" stroke-dasharray="3 6" opacity=".6"/>
+  <path d="M53 82h11m-6 0v289m-5 0h11" opacity=".75"/>
+</g>
+<g transform="translate(192 86)" stroke="#d3e6e4" stroke-width="2" stroke-linejoin="round">
+  <use href="#leg" transform="translate(-23 171) scale(1 1.12)"/><use href="#leg" transform="translate(23 171) scale(1 1.12)"/>
+  <path d="M-34 148q28-11 68 0l5 16q0 12-17 16h-42q-15-4-15-15z" fill="url(#pad)"/>
+  <use href="#arm" transform="translate(43 83)"/><use href="#arm" transform="translate(-43 83) scale(-1 1)"/>
+  <path d="M-45 81q3-14 25-16h40q21 2 25 16l-8 49q-2 17-19 21h-36q-18-3-20-21z" fill="url(#pad)"/>
+  <path d="M-33 82q30-12 65 0m-62 45q28 13 58 0" fill="none" stroke="#b3cbcc" stroke-dasharray="4 3" stroke-width="1.1"/>
+  <path d="M-13 57h26v10h-26z" fill="#304854"/>
+  <rect x="-35" width="70" height="59" rx="22" fill="url(#pad)"/>
+  <rect x="-27" y="17" width="54" height="23" rx="11" fill="#233b49" stroke-width="1.2"/>
+  <circle cx="-15" cy="29" r="3.3" fill="#f1cc99" stroke="none"/><circle cx="15" cy="29" r="3.3" fill="#f1cc99" stroke="none"/>
+  <path d="M-25 48q25 7 50 0" fill="none" stroke="#95b1b6" stroke-width="1" stroke-dasharray="3 3"/>
+</g>
+<g transform="translate(411 86)" stroke="#d3e6e4" stroke-width="2" stroke-linejoin="round" fill="url(#pad)">
+  <path d="M-16 164q14-6 29 0l-2 47q-3 12-16 10-11-1-12-13z"/>
+  <ellipse cx="-2" cy="226" rx="13" ry="9" fill="#324c58"/>
+  <path d="M-14 230q13-7 25 0l2 36q-2 8-15 8-12-2-12-9z"/>
+  <path d="m-12 270 24-2q4 1 9 7l11 2q7 2 6 9h-56q-3-8 6-16Z"/>
+  <path d="M-23 144q20-8 46-1l1 19q-4 16-22 16-17 0-23-11z"/>
+  <path d="M-20 67q17-9 40 1 12 6 12 25l-5 40q-2 17-23 22-19 2-29-13-10-21-8-48z"/>
+  <use href="#arm" transform="translate(-3 80) scale(.88 1)"/>
+  <path d="M-10 57h23v10h-23z" fill="#304854"/>
+  <path d="M-25 17Q-26 0-5 0h19q14 1 18 12l5 20q3 18-12 24-17 6-38 0-11-4-13-18z"/>
+  <path d="M17 16q13-1 17 8l2 11q-4 5-18 4z" fill="#233b49" stroke-width="1.2"/>
+  <path d="M-18 13q-7 17 1 35" fill="none" stroke="#b3cbcc" stroke-width="1" stroke-dasharray="3 3"/>
+</g>
+<g stroke="#b6cbce" fill="none" stroke-width="1">
+  <rect x="551" y="79" width="218" height="260" rx="4" stroke-dasharray="4 4"/>
+  <path d="M272 293h35l21 22h25" stroke="#efbe92"/><circle cx="272" cy="293" r="3" fill="#efbe92" stroke="none"/>
+</g>
+<g transform="translate(661 203) rotate(12)" stroke="#e2ede9" stroke-width="2.3" stroke-linejoin="round" fill="url(#pad)">
+  <path d="M-26 14q-20-10-28-33-4-13 5-17 9-3 16 10l14 12 1-49q0-15 11-15 11 1 11 14l1 37 8 0 6-33q3-14 13-12 10 3 6 16l-5 38q-2 24-21 38l-2 14h-32z"/>
+  <path d="M-22 14q10-10 28-11m-22-37h19m13 2 16 3m-66-7 9-5" fill="none" stroke="#a9c2c4" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <path d="M-20 28h32v12h-32z" fill="#314c59"/>
+</g>
+<g font-family="Arial,sans-serif" fill="#dbe9e7" font-size="16" text-anchor="middle">
+  <text x="190" y="406">Front</text><text x="411" y="406">Profile</text><text x="660" y="291">Two fingers + thumb</text>
+</g>
+<g font-family="monospace" fill="#adcad1" font-size="12" letter-spacing="1.6">
+  <text x="39" y="49">SOFT HUMANOID</text><text x="569" y="105">HAND DETAIL</text>
+</g>
+</svg>

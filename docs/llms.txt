@@ -1,6 +1,7 @@
 # PSI Curiosity
 
-> An editable, eleven-slide draft company pitch on world models and curiosity. The charts are illustrative.
+> A 15-slide draft pitch about reality as a verifier, PSI curiosity experiments, and a small, soft humanoid. The performance charts and body design are illustrative.
 
-- [Complete slide text](https://klemenkotar.github.io/psi-curiosity-pitch/PSI-Curiosity.txt)
+- [Full numbered slide text](https://klemenkotar.github.io/psi-curiosity-pitch/PSI-Curiosity.txt)
+- [Numbered slide gallery](https://klemenkotar.github.io/psi-curiosity-pitch/#thesis/gallery)
 - [Web presentation](https://klemenkotar.github.io/psi-curiosity-pitch/)

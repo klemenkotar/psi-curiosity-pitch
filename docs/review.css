@@ -1,0 +1,85 @@
+.gallery-link { color: inherit; text-decoration: none; }
+.story-split.active { display: grid; grid-template-columns: 1fr 1.08fr; gap: clamp(25px, 4vw, 70px); align-items: center; }
+.story-copy h1, .story-copy h2 { font-size: clamp(42px, 4.5vw, 80px); font-weight: 500; letter-spacing: -.065em; line-height: 1.04; margin: 0; text-wrap: pretty; }
+.story-copy em { color: var(--orange); font: italic 1.07em/1 Instrument, Georgia, serif; letter-spacing: -.035em; }
+.story-copy > p:not(.eyebrow), .body-spec > p { font-size: clamp(17px, 1.42vw, 24px); margin-top: 18px; line-height: 1.44; }
+.term-list { margin: 20px 0 0; }
+.term-list > div { border-top: 1px solid var(--line); padding: 12px 0; }
+.term-list dt { font-size: clamp(17px, 1.35vw, 23px); color: var(--ink); font-weight: 600; letter-spacing: -.026em; }
+.term-list dd { margin: 4px 0 0; font-size: clamp(15px, 1.16vw, 20px); line-height: 1.45; color: var(--muted); }
+.set-plate { background: var(--soft); border: 1px solid var(--line); padding: clamp(8px,1.2vw,20px); }
+.set-plate svg { width: 100%; height: auto; }
+.set-disc { fill: var(--paper); }
+.set-ring { fill: none; stroke: var(--diagram-quiet,#68766b); stroke-width: 2; }
+.coverage { fill: #e9ab83; }
+.opening.active .coverage { transform-origin: 309px 175px; animation: coverage-grow 1.7s ease-out both; }
+@keyframes coverage-grow { from { transform: scale(.035); opacity: .3; } to { transform: scale(1); opacity: 1; } }
+.reality-disc { fill: #a4c6b9; fill-opacity: .74; stroke: #497662; stroke-width: 2.3; }
+.set-type { font: 600 20px DM,Arial,sans-serif; fill: var(--ink); text-anchor: middle; }
+.set-type.reality-type { fill: #1e493b; }
+.set-plate figcaption, .handoff-figure figcaption, .blueprint-layout figcaption { color: var(--muted); font: 13px/1.45 var(--mono); }
+.set-plate figcaption { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.set-plate figcaption span { display: inline-flex; gap: 6px; align-items: center; margin-left: 8px; }
+.swatch { display:inline-block; width: 12px; height: 8px; background: #e9ab83; }
+.swatch.third { background: #82ae98; }
+[data-theme="dark"] .coverage, [data-theme="dark"] .swatch { fill:#b77049; background:#b77049; }
+[data-theme="dark"] .reality-disc { fill: #456d60; stroke:#91b7a2; }
+[data-theme="dark"] .swatch.third { background:#82ae98; }
+[data-theme="dark"] .reality-type { fill:#f0f6ec; }
+.handoff-figure img { display:block; width:100%; max-height:57vh; aspect-ratio:1.38; object-fit:cover; }
+.handoff-figure figcaption, .blueprint-layout figcaption { margin-top:8px; }
+.requirements { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.requirements article { border-top: 3px solid var(--orange); padding:clamp(20px,2.3vw,40px); background: var(--soft); }
+.requirements article:nth-child(2) { border-color:var(--sage); }
+.requirements small { color:var(--muted); }
+.requirements h3 { margin: 18px 0 12px; font-size:clamp(28px,2.45vw,42px); max-width:19ch; }
+.requirements p { font-size:clamp(17px,1.35vw,23px); max-width:46ch; }
+.blueprint-layout { display:grid; grid-template-columns:1.5fr 1fr; align-items:center; gap:clamp(20px,3.2vw,52px); }
+.blueprint-layout img { width:100%; display:block; }
+.body-spec>p { margin:0; }
+.body-spec .term-list { margin-top:12px; }
+.body-spec .term-list>div { padding:9px 0; }
+.body-slide .intro { margin-bottom:clamp(18px,2.8vh,36px); }
+#gallery[hidden], .in-gallery #deck, .in-gallery .bottom { display:none; }
+#gallery { padding:32px var(--inset) 60px; width:100%; max-width:1750px; margin:0 auto; }
+.gallery-heading .eyebrow { margin-bottom:8px; }
+.gallery-heading h1 { font-size:clamp(36px,4.2vw,66px); font-weight:500; letter-spacing:-.06em; line-height:1.15; margin-bottom:25px; }
+#gallery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(17px,2.1vw,35px); }
+.gallery-card { display:block; color:var(--ink); text-decoration:none; min-width:0; }
+.gallery-frame { width:100%; aspect-ratio:16/9; overflow:hidden; position:relative; background:var(--paper); outline:1px solid var(--line); outline-offset:-1px; }
+.gallery-frame::after { content:''; position:absolute; inset:0; border:1px solid var(--line); pointer-events:none; }
+.gallery-frame iframe { display:block; width:1280px; height:720px; border:0; pointer-events:none; transform:scale(var(--scale,0)); transform-origin:0 0; }
+.gallery-caption { display:flex; gap:10px; align-items:baseline; margin-top:7px; font-size:clamp(15px,1.2vw,20px); }
+.gallery-caption b { font:600 14px/1.3 var(--mono); color:var(--orange); }
+.gallery-card:hover .gallery-frame::after, .gallery-card:focus-visible .gallery-frame::after { border:2px solid var(--orange); }
+.thumbnail .topbar, .thumbnail .bottom, .thumbnail #gallery { display:none; }
+.thumbnail .coverage { animation:none; }
+.thumbnail #deck { min-height:100vh; }
+@media (prefers-reduced-motion:reduce) { .opening.active .coverage { animation:none; } }
+@media (max-width:900px) { #gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width:800px) {
+ .story-split.active, .blueprint-layout { grid-template-columns:1fr; }
+ .story-copy h1,.story-copy h2 { font-size:clamp(39px,7vw,55px); }
+ .term-list { margin-top:16px; }
+ .handoff-figure img { max-height:42vh; }
+ .set-plate svg { max-height:42vh; }
+ .requirements { gap:12px; }
+ .requirements article { padding:16px; }
+ .blueprint-layout { gap:18px; }
+}
+@media (max-width:590px) {
+ .requirements { grid-template-columns:1fr; }
+ .requirements h3 { margin:9px 0; max-width:none; }
+ #gallery-grid { grid-template-columns:1fr; }
+ #gallery { padding-top:22px; }
+ .set-plate figcaption span { margin-left:0; }
+ .topbar .header-actions { gap:5px; }
+ #open-outline { width:36px; height:36px; justify-content:center; padding:0; }
+ #open-outline span { display:none; }
+ .gallery-link { padding-inline:10px; }
+ .blueprint-layout figcaption,.handoff-figure figcaption,.set-plate figcaption { font-size:12px; }
+}
+@media (max-width:385px) {
+ .topbar .brand i,.topbar .brand span { display:none; }
+}
+@media print { #gallery { display:none!important; } .story-split { display:grid; } }
