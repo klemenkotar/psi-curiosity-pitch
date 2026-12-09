@@ -5,11 +5,11 @@
   const canonicalOrder = slides.map(slide => slide.dataset.id);
   const routes = {
     thesis: canonicalOrder,
-    scene: ['cover','adapt','curiosity','signals','advantages','tokens','evidence','controls','refinery','recipe','people','company']
+    scene: ['cover', 'reality', 'robotics', 'requirements', 'exploration', 'curiosity', 'adapt', 'advantages', 'tokens', 'prompts', 'recipe', 'evidence', 'controls', 'refinery', 'company', 'body']
   };
   const summaries = {
-    thesis: 'Start with three sources of feedback, then develop the advantages of PSI.',
-    scene: 'Start with the drawer, then explain the modeling framework behind the experiment.'
+    thesis: 'Introduce the PSI exploration experiment, then walk through the three model advantages.',
+    scene: 'Follow the same opening, then explore the drawer example before the model details.'
   };
   const outline = document.getElementById('outline');
   const outlineButton = document.getElementById('open-outline');
@@ -66,8 +66,8 @@
   function show() {
     const [requestedRoute, target] = location.hash.slice(1).split('/');
     route = Object.hasOwn(routes, requestedRoute) ? requestedRoute : 'thesis';
-    const redirects = {prompts:'tokens', reality:'signals', robotics:'people', requirements:'advantages', exploration:'curiosity', body:'people'};
-    id = Object.hasOwn(redirects, target) ? redirects[target] : target;
+    const aliases = {signals: 'reality', people: 'robotics'};
+    id = Object.hasOwn(aliases, target) ? aliases[target] : target;
     const inGallery = id === 'gallery' && !thumbnail;
     if (!inGallery && !byId.has(id)) id = 'cover';
     document.body.classList.toggle('in-gallery', inGallery);
@@ -129,7 +129,7 @@
     if (['ArrowRight','PageDown',' '].includes(e.key)) { e.preventDefault(); step(1); }
     if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); step(-1); }
     if (e.key === 'Home') { e.preventDefault(); location.hash = route + '/cover'; }
-    if (e.key === 'End') { e.preventDefault(); location.hash = route + '/' + routes[route].at(-1); }
+    if (e.key === 'End') { e.preventDefault(); location.hash = route + '/body'; }
   });
   let touch = null;
   deck.addEventListener('touchstart', e => { touch = e.touches.length === 1 ? [e.touches[0].clientX,e.touches[0].clientY] : null; }, {passive:true});

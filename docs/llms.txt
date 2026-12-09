@@ -1,8 +1,7 @@
 # PSI Curiosity
 
-> A 12-slide draft pitch on PSI’s three modeling advantages, curiosity, empowerment, and learning from people. The flow, depth, and segmentation scaling panels are mockups.
+> A 16-slide draft pitch about reality as a verifier, PSI curiosity experiments, and a small, soft humanoid. The PSI section covers any-to-any modeling, GPT-style training and uncertainty, and extracting and reusing intermediates. The IntPhys2 plot contains measured snapshots. The other three plots and the body design are illustrative.
 
 - [Full numbered slide text](https://klemenkotar.github.io/psi-curiosity-pitch/PSI-Curiosity.txt)
-- [Numbered gallery](https://klemenkotar.github.io/psi-curiosity-pitch/#thesis/gallery)
-- [Thesis-first presentation](https://klemenkotar.github.io/psi-curiosity-pitch/)
-- [Scene-first presentation](https://klemenkotar.github.io/psi-curiosity-pitch/#scene/cover)
+- [Numbered slide gallery](https://klemenkotar.github.io/psi-curiosity-pitch/#thesis/gallery)
+- [Web presentation](https://klemenkotar.github.io/psi-curiosity-pitch/)
