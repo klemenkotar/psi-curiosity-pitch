@@ -91,7 +91,14 @@ each outcome. Their entropy measures how uncertain the model is about the future
 With pointer tokens, every task uses one autoregressive sequence and the same full
 causal mask.
 
-IntPhys2: Pair accuracy (%) (Measured · 8B).
+IntPhys2: pair accuracy (%).
+
+Measured 8B snapshots (CE in nats/token, then IntPhys2 pair accuracy):
+  8B v5 · 1.3M: 5.3084, 63.33%
+  8B · 4k · 700k: 5.3064, 63.57%
+  8B · 128k · 754.5k: 5.1560, 66.43%
+  8B · 128k · 752k: 5.1559, 67.14%
+  8B · 32k · 750k: 5.1412, 72.14%
 
 Flow extraction: Endpoint error (px) (Mockup).
 
